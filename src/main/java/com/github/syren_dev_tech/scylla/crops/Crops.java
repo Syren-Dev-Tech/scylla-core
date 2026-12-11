@@ -11,7 +11,7 @@ public class Crops {
 
     private Crops() {}
 
-    public static BlockDefinition<Crop> create(ModRegister register, String name, CropProperties properties, ItemDefinition<? extends Item> seed) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new Crop(properties, seed)));
+    public static BlockDefinition<Crop<?>> create(ModRegister register, String name, CropProperties properties, ItemDefinition<? extends Item> seed) {
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new Crop<>(properties, seed)));
     }
 }

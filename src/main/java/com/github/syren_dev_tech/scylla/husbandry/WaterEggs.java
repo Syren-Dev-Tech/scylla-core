@@ -23,11 +23,11 @@ public class WaterEggs {
     }
 
     public static final <T extends Mob> BlockDefinition<WaterEgg<T>> create(ModRegister register, String name, Properties properties, WaterEggData<T> eggData) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new WaterEgg<T>(properties, eggData)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new WaterEgg<T>(properties, eggData)));
     }
 
     public static final <T extends Mob> BlockDefinition<WaterEgg<T>> create(ModRegister register, String name, Properties properties, WaterEggData<T> eggData, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new WaterEgg<T>(properties, eggData)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new WaterEgg<T>(properties, eggData)), creativeTab);
     }
 
     private WaterEggs() {

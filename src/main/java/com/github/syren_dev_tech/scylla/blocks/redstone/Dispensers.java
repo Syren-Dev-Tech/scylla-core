@@ -19,11 +19,11 @@ public class Dispensers {
     }
 
     public static BlockDefinition<DispenserBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new DispenserBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new DispenserBlock(properties)));
     }
 
     public static BlockDefinition<DispenserBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new DispenserBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new DispenserBlock(properties)), creativeTab);
     }
 
     private Dispensers() {

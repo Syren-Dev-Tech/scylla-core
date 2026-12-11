@@ -43,11 +43,11 @@ public class Campfires {
     }
 
     public static BlockDefinition<CampfireBlock> create(ModRegister register, String name, Properties properties, Boolean spawnParticles, Integer fireDamage) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CampfireBlock(spawnParticles, fireDamage, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CampfireBlock(spawnParticles, fireDamage, properties)));
     }
 
     public static BlockDefinition<CampfireBlock> create(ModRegister register, String name, Properties properties, Boolean spawnParticles, Integer fireDamage, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CampfireBlock(spawnParticles, fireDamage, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CampfireBlock(spawnParticles, fireDamage, properties)), creativeTab);
     }
 
     private Campfires() {

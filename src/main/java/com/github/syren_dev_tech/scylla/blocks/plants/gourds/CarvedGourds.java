@@ -19,11 +19,11 @@ public class CarvedGourds {
     }
 
     public static BlockDefinition<CarvedGourd> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CarvedGourd(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CarvedGourd(properties)));
     }
 
     public static BlockDefinition<CarvedGourd> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CarvedGourd(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CarvedGourd(properties)), creativeTab);
     }
 
     private CarvedGourds() {

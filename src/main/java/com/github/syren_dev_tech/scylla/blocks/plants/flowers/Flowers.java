@@ -38,11 +38,11 @@ public class Flowers {
     }
 
     public static BlockDefinition<CustomFlower> create(ModRegister register, String name, Properties properties, Holder<MobEffect> effect, Integer duration) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomFlower(effect, duration, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CustomFlower(effect, duration, properties)));
     }
 
     public static BlockDefinition<CustomFlower> create(ModRegister register, String name, Properties properties, Holder<MobEffect> effect, Integer duration, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomFlower(effect, duration, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CustomFlower(effect, duration, properties)), creativeTab);
     }
 
     private Flowers() {

@@ -19,11 +19,11 @@ public class Jukeboxes {
     }
 
     public static BlockDefinition<JukeboxBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new JukeboxBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new JukeboxBlock(properties)));
     }
 
     public static BlockDefinition<JukeboxBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new JukeboxBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new JukeboxBlock(properties)), creativeTab);
     }
 
     private Jukeboxes() {

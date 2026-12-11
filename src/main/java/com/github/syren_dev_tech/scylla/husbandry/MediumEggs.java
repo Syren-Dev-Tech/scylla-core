@@ -21,11 +21,11 @@ public class MediumEggs {
     }
 
     public static final <T extends Mob> BlockDefinition<MediumEgg<T>> create(ModRegister register, String name, Properties properties, MediumEggData<T> eggData) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> MediumEgg.create(properties, eggData)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> MediumEgg.create(properties, eggData)));
     }
 
     public static final <T extends Mob> BlockDefinition<MediumEgg<T>> create(ModRegister register, String name, Properties properties, MediumEggData<T> eggData, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> MediumEgg.create(properties, eggData)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> MediumEgg.create(properties, eggData)), creativeTab);
     }
 
     private MediumEggs() {

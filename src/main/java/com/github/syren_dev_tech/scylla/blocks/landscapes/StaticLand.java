@@ -19,11 +19,11 @@ public class StaticLand {
     }
 
     public static BlockDefinition<SnowyDirtBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SnowyDirtBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new SnowyDirtBlock(properties)));
     }
 
     public static BlockDefinition<SnowyDirtBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SnowyDirtBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new SnowyDirtBlock(properties)), creativeTab);
     }
 
     private StaticLand() {

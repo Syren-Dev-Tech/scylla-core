@@ -16,7 +16,7 @@ public class Liquid {
     }
 
     public static BlockDefinition<LiquidBlock> create(ModRegister register, String name, Properties properties, FlowingFluid flowingFluid) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new LiquidBlock(flowingFluid, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new LiquidBlock(flowingFluid, properties)));
     }
 
     private Liquid() {

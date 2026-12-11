@@ -38,11 +38,11 @@ public class Fungus {
     }
 
     public static BlockDefinition<FungusBlock> create(ModRegister register, String name, Properties properties, ResourceKey<ConfiguredFeature<?, ?>> feature, BlockDefinition<Block> requiredBlock) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new FungusBlock(feature, requiredBlock.registry.get(), properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new FungusBlock(feature, requiredBlock.registry().get(), properties)));
     }
 
     public static BlockDefinition<FungusBlock> create(ModRegister register, String name, Properties properties, ResourceKey<ConfiguredFeature<?, ?>> feature, BlockDefinition<Block> requiredBlock, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new FungusBlock(feature, requiredBlock.registry.get(), properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new FungusBlock(feature, requiredBlock.registry().get(), properties)), creativeTab);
     }
 
     private Fungus() {

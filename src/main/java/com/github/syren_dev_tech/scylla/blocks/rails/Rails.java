@@ -19,11 +19,11 @@ public class Rails {
     }
 
     public static BlockDefinition<RailBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new RailBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new RailBlock(properties)));
     }
 
     public static BlockDefinition<RailBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new RailBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new RailBlock(properties)), creativeTab);
     }
 
     private Rails() {

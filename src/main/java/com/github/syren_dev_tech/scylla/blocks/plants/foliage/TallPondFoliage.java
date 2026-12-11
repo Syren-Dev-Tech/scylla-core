@@ -24,11 +24,11 @@ public class TallPondFoliage {
         }
 
         public static BlockDefinition<BigDripleafBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BigDripleafBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BigDripleafBlock(properties)));
         }
 
         public static BlockDefinition<BigDripleafBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BigDripleafBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BigDripleafBlock(properties)), creativeTab);
         }
 
         private TallPondFoliageLeaves() {
@@ -47,11 +47,11 @@ public class TallPondFoliage {
         }
 
         public static BlockDefinition<BigDripleafStemBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BigDripleafStemBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BigDripleafStemBlock(properties)));
         }
 
         public static BlockDefinition<BigDripleafStemBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BigDripleafStemBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BigDripleafStemBlock(properties)), creativeTab);
         }
 
         private TallPondFoliageStems() {
@@ -76,7 +76,7 @@ public class TallPondFoliage {
 
     public static final TallPondFoliageDefinition create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
         var leaves = TallPondFoliageLeaves.create(register, name, properties, creativeTab);
-        var stem = TallPondFoliageStems.create(register, name, properties);
+        var stem = TallPondFoliageStems.create(register, name, properties, creativeTab);
 
         return new TallPondFoliageDefinition(name, leaves, stem);
     }

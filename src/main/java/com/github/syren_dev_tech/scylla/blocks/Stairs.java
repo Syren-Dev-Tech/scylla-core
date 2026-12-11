@@ -28,11 +28,11 @@ public class Stairs {
     }
 
     public static BlockDefinition<StairBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> sourceBlock) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new StairBlock(sourceBlock.registry.get().defaultBlockState(), properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new StairBlock(sourceBlock.registry().get().defaultBlockState(), properties)));
     }
 
     public static BlockDefinition<StairBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> sourceBlock, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new StairBlock(sourceBlock.registry.get().defaultBlockState(), properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new StairBlock(sourceBlock.registry().get().defaultBlockState(), properties)), creativeTab);
     }
 
     private Stairs() {

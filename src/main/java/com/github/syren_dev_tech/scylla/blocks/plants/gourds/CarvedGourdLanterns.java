@@ -29,11 +29,11 @@ public class CarvedGourdLanterns {
     }
 
     public static BlockDefinition<CarvedGourd> create(ModRegister register, String name, Properties properties, int lightLevel) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CarvedGourd(properties.lightLevel(blockState -> lightLevel))));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CarvedGourd(properties.lightLevel(blockState -> lightLevel))));
     }
 
     public static BlockDefinition<CarvedGourd> create(ModRegister register, String name, Properties properties, int lightLevel, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CarvedGourd(properties.lightLevel(blockState -> lightLevel))), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CarvedGourd(properties.lightLevel(blockState -> lightLevel))), creativeTab);
     }
 
     private CarvedGourdLanterns() {

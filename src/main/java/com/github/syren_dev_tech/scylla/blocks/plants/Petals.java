@@ -19,11 +19,11 @@ public class Petals {
     }
 
     public static BlockDefinition<PinkPetalsBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PinkPetalsBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new PinkPetalsBlock(properties)));
     }
 
     public static BlockDefinition<PinkPetalsBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PinkPetalsBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new PinkPetalsBlock(properties)), creativeTab);
     }
 
     private Petals() {

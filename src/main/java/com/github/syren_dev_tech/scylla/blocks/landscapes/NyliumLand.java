@@ -19,11 +19,11 @@ public class NyliumLand {
     }
 
     public static BlockDefinition<NyliumBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new NyliumBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new NyliumBlock(properties)));
     }
 
     public static BlockDefinition<NyliumBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new NyliumBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new NyliumBlock(properties)), creativeTab);
     }
 
     private NyliumLand() {

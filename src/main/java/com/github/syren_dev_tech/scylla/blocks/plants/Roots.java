@@ -23,11 +23,11 @@ public class Roots {
         }
 
         public static BlockDefinition<RootsBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RootsBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new RootsBlock(properties)));
         }
 
         public static BlockDefinition<RootsBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RootsBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new RootsBlock(properties)), creativeTab);
         }
 
         private HangingRoots() {
@@ -46,11 +46,11 @@ public class Roots {
         }
 
         public static BlockDefinition<MangroveRootsBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new MangroveRootsBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new MangroveRootsBlock(properties)));
         }
 
         public static BlockDefinition<MangroveRootsBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new MangroveRootsBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new MangroveRootsBlock(properties)), creativeTab);
         }
 
         private SolidRoots() {
@@ -68,11 +68,11 @@ public class Roots {
         }
 
         public static BlockDefinition<RootedDirtBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RootedDirtBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new RootedDirtBlock(properties)));
         }
 
         public static BlockDefinition<RootedDirtBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RootedDirtBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new RootedDirtBlock(properties)), creativeTab);
         }
 
         private SoilRoots() {

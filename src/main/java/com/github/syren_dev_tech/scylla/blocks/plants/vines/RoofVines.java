@@ -39,11 +39,11 @@ public class RoofVines {
         }
 
         public static BlockDefinition<RoofVineBodyBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<RoofVineHeadBlock> headBlock) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RoofVineBodyBlock(properties, headBlock)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new RoofVineBodyBlock(properties, headBlock)));
         }
 
         public static BlockDefinition<RoofVineBodyBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<RoofVineHeadBlock> headBlock, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RoofVineBodyBlock(properties, headBlock)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new RoofVineBodyBlock(properties, headBlock)), creativeTab);
         }
 
         private RoofVineBodies() {
@@ -77,11 +77,11 @@ public class RoofVines {
         }
 
         public static BlockDefinition<RoofVineHeadBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> bodyBlock) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RoofVineHeadBlock(properties, bodyBlock)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new RoofVineHeadBlock(properties, bodyBlock)));
         }
 
         public static BlockDefinition<RoofVineHeadBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> bodyBlock, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new RoofVineHeadBlock(properties, bodyBlock)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new RoofVineHeadBlock(properties, bodyBlock)), creativeTab);
         }
 
         private RoofVineTips() {
@@ -100,7 +100,7 @@ public class RoofVines {
     public static final TowerPlantDefinition create(ModRegister register, String name, Properties topProperties, Properties bodyProperties) {
         var top = RoofVineTips.create(register, name, topProperties);
         var body = RoofVineBodies.create(register, name + "_plant", bodyProperties, top);
-        top.registry.get().setBodyBlock(body.registry.get());
+        top.registry().get().setBodyBlock(body.registry().get());
 
         return new TowerPlantDefinition(name, body, top);
     }
@@ -108,7 +108,7 @@ public class RoofVines {
     public static final TowerPlantDefinition create(ModRegister register, String name, Properties topProperties, Properties bodyProperties, ResourceKey<CreativeModeTab> creativeTab) {
         var top = RoofVineTips.create(register, name, topProperties, creativeTab);
         var body = RoofVineBodies.create(register, name + "_plant", bodyProperties, top, creativeTab);
-        top.registry.get().setBodyBlock(body.registry.get());
+        top.registry().get().setBodyBlock(body.registry().get());
 
         return new TowerPlantDefinition(name, body, top);
     }

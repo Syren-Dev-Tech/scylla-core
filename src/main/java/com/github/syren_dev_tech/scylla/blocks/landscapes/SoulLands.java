@@ -19,11 +19,11 @@ public class SoulLands {
     }
 
     public static BlockDefinition<SoulSandBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SoulSandBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new SoulSandBlock(properties)));
     }
 
     public static BlockDefinition<SoulSandBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SoulSandBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new SoulSandBlock(properties)), creativeTab);
     }
 
     private SoulLands() {

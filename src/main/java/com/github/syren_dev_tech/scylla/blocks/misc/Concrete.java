@@ -23,11 +23,11 @@ public class Concrete {
         }
 
         public static BlockDefinition<ConcretePowderBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> hardenedBlock) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new ConcretePowderBlock(hardenedBlock.registry.get(), properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ConcretePowderBlock(hardenedBlock.registry().get(), properties)));
         }
 
         public static BlockDefinition<ConcretePowderBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> hardenedBlock, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new ConcretePowderBlock(hardenedBlock.registry.get(), properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ConcretePowderBlock(hardenedBlock.registry().get(), properties)), creativeTab);
         }
 
         private ConcretePowders() {
@@ -44,14 +44,14 @@ public class Concrete {
     }
 
     public static final ConcreteDefinition create(ModRegister register, String name, Properties hardenedProperties, Properties powderProperties) {
-        var solid = ModBlocks.create(register, name, hardenedProperties);
+        var solid = ModBlocks.create(register.blockRegistry, name, hardenedProperties);
         var powder = ConcretePowders.create(register, name, powderProperties, solid);
 
         return new ConcreteDefinition(name, powder, solid);
     }
 
     public static final ConcreteDefinition create(ModRegister register, String name, Properties hardenedProperties, Properties powderProperties, ResourceKey<CreativeModeTab> creativeTab) {
-        var solid = ModBlocks.create(register, name, hardenedProperties, creativeTab);
+        var solid = ModBlocks.create(register.blockRegistry, name, hardenedProperties, creativeTab);
         var powder = ConcretePowders.create(register, name, powderProperties, solid, creativeTab);
 
         return new ConcreteDefinition(name, powder, solid);

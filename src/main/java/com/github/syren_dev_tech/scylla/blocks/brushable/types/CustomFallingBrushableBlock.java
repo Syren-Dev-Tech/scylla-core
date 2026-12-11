@@ -9,13 +9,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Fallable;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
-public class CustomFallingBrushableBlock extends CustomBrushableBlock implements Fallable {
+public class CustomFallingBrushableBlock extends CustomBrushableBlock {
     public CustomFallingBrushableBlock(Block turnsInto, Properties properties, SoundEvent brushSound, SoundEvent brushCompletedStone) {
         super(turnsInto, brushSound, brushCompletedStone, properties);
     }

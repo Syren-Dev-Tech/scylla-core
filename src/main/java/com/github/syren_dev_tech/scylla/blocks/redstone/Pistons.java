@@ -24,11 +24,11 @@ public class Pistons {
         }
 
         public static BlockDefinition<PistonBaseBlock> create(ModRegister register, String name, Properties properties, boolean sticky) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new PistonBaseBlock(sticky, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new PistonBaseBlock(sticky, properties)));
         }
 
         public static BlockDefinition<PistonBaseBlock> create(ModRegister register, String name, Properties properties, boolean sticky, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new PistonBaseBlock(sticky, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new PistonBaseBlock(sticky, properties)), creativeTab);
         }
 
         private PistonBases() {
@@ -47,11 +47,11 @@ public class Pistons {
         }
 
         public static BlockDefinition<PistonHeadBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new PistonHeadBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new PistonHeadBlock(properties)));
         }
 
         public static BlockDefinition<PistonHeadBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new PistonHeadBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new PistonHeadBlock(properties)), creativeTab);
         }
 
         private PistonHeads() {
@@ -70,11 +70,11 @@ public class Pistons {
         }
 
         public static BlockDefinition<MovingPistonBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new MovingPistonBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new MovingPistonBlock(properties)));
         }
 
         public static BlockDefinition<MovingPistonBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new MovingPistonBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new MovingPistonBlock(properties)), creativeTab);
         }
 
         private MovingPistons() {

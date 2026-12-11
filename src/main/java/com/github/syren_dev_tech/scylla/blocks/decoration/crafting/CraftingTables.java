@@ -28,11 +28,11 @@ public class CraftingTables {
     }
 
     public static BlockDefinition<CraftingTableBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CraftingTableBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CraftingTableBlock(properties)));
     }
 
     public static BlockDefinition<CraftingTableBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CraftingTableBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CraftingTableBlock(properties)), creativeTab);
     }
 
     private CraftingTables() {

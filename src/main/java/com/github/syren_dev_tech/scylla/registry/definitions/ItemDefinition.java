@@ -7,23 +7,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 
-public class ItemDefinition<T extends Item> {
-    public final String name;
-    public final Supplier<T> registry;
-    public final ResourceKey<Item> resourceKey;
+public record ItemDefinition<T extends Item>(String name, Supplier<T> registry, ResourceKey<Item> resourceKey) {
 
-    public ItemDefinition(ModRegister modRegister, String name, Supplier<T> registry) {
-        this.registry = registry;
-
-        if (modRegister == null) {
-            this.name = null;
-            this.resourceKey = null;
-
-            return;
-        }
-
-        this.name = name;
-        this.resourceKey = ResourceKey.create(Registries.ITEM, new ResourcePath(modRegister.modId, name).get());
+    public ItemDefinition(String modId, String name, Supplier<T> registry) {
+        this(
+            name,
+            registry,
+            ResourceKey.create(Registries.ITEM, new ResourcePath(modId, name).get())
+        );
     }
 
     public static <T extends Item> ItemDefinition<T> of(Supplier<T> item) {

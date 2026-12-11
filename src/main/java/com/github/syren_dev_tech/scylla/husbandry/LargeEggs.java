@@ -22,11 +22,11 @@ public class LargeEggs {
     }
 
     public static final <T extends Animal> BlockDefinition<DragonEggBlock> create(ModRegister register, String name, Properties properties, LargeEggData<T> eggData) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new LargeEgg<T>(properties, eggData)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new LargeEgg<T>(properties, eggData)));
     }
 
     public static final <T extends Animal> BlockDefinition<DragonEggBlock> create(ModRegister register, String name, Properties properties, LargeEggData<T> eggData, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new LargeEgg<T>(properties, eggData)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new LargeEgg<T>(properties, eggData)), creativeTab);
     }
 
     private LargeEggs() {

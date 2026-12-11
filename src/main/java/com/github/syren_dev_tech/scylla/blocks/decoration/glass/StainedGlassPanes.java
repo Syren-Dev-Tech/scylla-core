@@ -36,11 +36,11 @@ public class StainedGlassPanes {
     }
 
     public static BlockDefinition<StainedGlassPaneBlock> create(ModRegister register, String name, Properties properties, DyeColor color) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new StainedGlassPaneBlock(color, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new StainedGlassPaneBlock(color, properties)));
     }
 
     public static BlockDefinition<StainedGlassPaneBlock> create(ModRegister register, String name, Properties properties, DyeColor color, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new StainedGlassPaneBlock(color, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new StainedGlassPaneBlock(color, properties)), creativeTab);
     }
 
     private StainedGlassPanes() {

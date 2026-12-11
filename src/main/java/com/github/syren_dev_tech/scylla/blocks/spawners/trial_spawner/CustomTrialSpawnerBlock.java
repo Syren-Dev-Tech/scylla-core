@@ -1,27 +1,20 @@
 package com.github.syren_dev_tech.scylla.blocks.spawners.trial_spawner;
 
+import com.github.syren_dev_tech.scylla.blocks.base.BaseTickingEntityBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class CustomTrialSpawnerBlock extends Block implements EntityBlock {
-    public CustomTrialSpawnerBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
-    }
-
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new TrialSpawnerBlockEntity(pos, state);
+public class CustomTrialSpawnerBlock extends BaseTickingEntityBlock<TrialSpawnerBlockEntity> {
+    public CustomTrialSpawnerBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties, TrialSpawnerBlockEntity::new);
     }
 
     @Override

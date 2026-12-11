@@ -21,11 +21,11 @@ public class SmallEggs {
     }
 
     public static final <T extends Mob> BlockDefinition<SmallEgg<T>> create(ModRegister register, String name, Properties properties, SmallEggData<T> eggData) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> SmallEgg.create(properties, eggData)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> SmallEgg.create(properties, eggData)));
     }
 
     public static final <T extends Mob> BlockDefinition<SmallEgg<T>> create(ModRegister register, String name, Properties properties, SmallEggData<T> eggData, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> SmallEgg.create(properties, eggData)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> SmallEgg.create(properties, eggData)), creativeTab);
     }
 
     private SmallEggs() {

@@ -46,11 +46,11 @@ public class WeightedPressurePlates {
     }
 
     public static BlockDefinition<WeightedPressurePlateBlock> create(ModRegister register, String name, Properties properties, Integer maxWeight, BlockSetType blockSetType) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new WeightedPressurePlateBlock(maxWeight, blockSetType, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new WeightedPressurePlateBlock(maxWeight, blockSetType, properties)));
     }
 
     public static BlockDefinition<WeightedPressurePlateBlock> create(ModRegister register, String name, Properties properties, Integer maxWeight, BlockSetType blockSetType, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new WeightedPressurePlateBlock(maxWeight, blockSetType, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new WeightedPressurePlateBlock(maxWeight, blockSetType, properties)), creativeTab);
     }
 
     private WeightedPressurePlates() {

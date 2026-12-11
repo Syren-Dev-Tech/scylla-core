@@ -53,11 +53,11 @@ public class Doors {
     }
 
     public static BlockDefinition<DoorBlock> create(ModRegister register, String name, Properties properties, BlockSetType blockSetType) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new DoorBlock(blockSetType, properties.noOcclusion())));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new DoorBlock(blockSetType, properties.noOcclusion())));
     }
 
     public static BlockDefinition<DoorBlock> create(ModRegister register, String name, Properties properties, BlockSetType blockSetType, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new DoorBlock(blockSetType, properties.noOcclusion())), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new DoorBlock(blockSetType, properties.noOcclusion())), creativeTab);
     }
 
     private Doors() {

@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
-public class StoneDefinition {
+public class StoneDefinition implements BlockSetDefinition<StoneDefinition> {
 
     public final String name;
     public final BlockDefinition<Block> block;
@@ -30,18 +30,7 @@ public class StoneDefinition {
     public final BlockDefinition<ButtonBase> button;
 
     public StoneDefinition(ModRegister register, String name, ResourceKey<CreativeModeTab> creativeTab) {
-        this.name = name;
-
-        BlockSetType blockSetType = new BlockSetType(name);
-        BlockSetType.register(blockSetType);
-
-        var stoneProperties = Properties.ofFullCopy(Blocks.STONE);
-        this.block = ModBlocks.create(register, name, stoneProperties, creativeTab);
-        this.stairs = Stairs.create(register, name + "_stairs", stoneProperties, block, creativeTab);
-        this.slab = Slabs.create(register, name + "_slab", stoneProperties, creativeTab);
-        this.wall = WallBlocks.create(register, name + "_wall", stoneProperties, creativeTab);
-        this.pressurePlate = PressurePlates.create(register, name + "_pressure_plate", stoneProperties, blockSetType, creativeTab);
-        this.button = Buttons.create(register, name + "_button", stoneProperties, creativeTab);
+        this(register, name, Properties.ofFullCopy(Blocks.STONE), creativeTab);
     }
 
     public StoneDefinition(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
@@ -50,11 +39,21 @@ public class StoneDefinition {
         BlockSetType blockSetType = new BlockSetType(name);
         BlockSetType.register(blockSetType);
 
-        this.block = ModBlocks.create(register, name, properties, creativeTab);
+        this.block = ModBlocks.create(register.blockRegistry, name, properties, creativeTab);
         this.stairs = Stairs.create(register, name + "_stairs", properties, block, creativeTab);
         this.slab = Slabs.create(register, name + "_slab", properties, creativeTab);
         this.wall = WallBlocks.create(register, name + "_wall", properties, creativeTab);
         this.pressurePlate = PressurePlates.create(register, name + "_pressure_plate", properties, blockSetType, creativeTab);
         this.button = Buttons.create(register, name + "_button", properties, creativeTab);
+    }
+
+    @Override
+    public StoneDefinition create(ModRegister register, String name, ResourceKey<CreativeModeTab> creativeTab) {
+        return new StoneDefinition(register, name, creativeTab);
+    }
+
+    @Override
+    public StoneDefinition create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
+        return new StoneDefinition(register, name, properties, creativeTab);
     }
 }

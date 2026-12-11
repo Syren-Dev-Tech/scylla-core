@@ -74,8 +74,8 @@ public class WoodDefinition {
 
             this.log = PillarBlocks.create(register, name + "_log", Blocks.OAK_LOG, creativeTab);
             this.strippedLog = PillarBlocks.create(register, "stripped_" + name + "_log", Blocks.STRIPPED_OAK_LOG, creativeTab);
-            this.wood = ModBlocks.create(register, name + "_wood", Blocks.OAK_WOOD, creativeTab);
-            this.strippedWood = ModBlocks.create(register, "stripped_" + name + "_wood", Blocks.STRIPPED_OAK_WOOD, creativeTab);
+            this.wood = ModBlocks.create(register.blockRegistry, name + "_wood", Blocks.OAK_WOOD, creativeTab);
+            this.strippedWood = ModBlocks.create(register.blockRegistry, "stripped_" + name + "_wood", Blocks.STRIPPED_OAK_WOOD, creativeTab);
         }
 
         public LogDefinition(ModRegister register, String name, LogDefinitionProperties properties, ResourceKey<CreativeModeTab> creativeTab) {
@@ -83,8 +83,8 @@ public class WoodDefinition {
 
             this.log = PillarBlocks.create(register, name + "_log", properties.logProperties, creativeTab);
             this.strippedLog = PillarBlocks.create(register, "stripped_" + name + "_log", properties.strippedLogProperties, creativeTab);
-            this.wood = ModBlocks.create(register, name + "_wood", properties.woodProperties, creativeTab);
-            this.strippedWood = ModBlocks.create(register, "stripped_" + name + "_wood", properties.strippedWoodProperties, creativeTab);
+            this.wood = ModBlocks.create(register.blockRegistry, name + "_wood", properties.woodProperties, creativeTab);
+            this.strippedWood = ModBlocks.create(register.blockRegistry, "stripped_" + name + "_wood", properties.strippedWoodProperties, creativeTab);
         }
 
         public static class LogDefinitionProperties {
@@ -130,7 +130,7 @@ public class WoodDefinition {
             WoodType.register(woodType);
 
             var properties = Properties.ofFullCopy(Blocks.OAK_PLANKS);
-            this.planks = ModBlocks.create(register, name + "_planks", properties, creativeTab);
+            this.planks = ModBlocks.create(register.blockRegistry, name + "_planks", properties, creativeTab);
             this.stairs = Stairs.create(register, name + "_stairs", properties, planks, creativeTab);
             this.slab = Slabs.create(register, name + "_slab", properties, creativeTab);
             this.fence = FenceBlocks.create(register, name + "_fence", properties, creativeTab);
@@ -154,7 +154,7 @@ public class WoodDefinition {
             this.woodType = new WoodType(name, blockSetType);
             WoodType.register(woodType);
 
-            this.planks = ModBlocks.create(register, name + "_planks", properties, creativeTab);
+            this.planks = ModBlocks.create(register.blockRegistry, name + "_planks", properties, creativeTab);
             this.stairs = Stairs.create(register, name + "_stairs", properties, planks, creativeTab);
             this.slab = Slabs.create(register, name + "_slab", properties, creativeTab);
             this.fence = FenceBlocks.create(register, name + "_fence", properties, creativeTab);

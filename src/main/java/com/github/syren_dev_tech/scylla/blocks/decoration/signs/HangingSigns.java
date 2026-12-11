@@ -32,11 +32,11 @@ public class HangingSigns {
         }
 
         public static BlockDefinition<CeilingHangingSignBlock> create(ModRegister register, String name, Properties properties, WoodType woodType) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CeilingHangingSignBlock(woodType, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CeilingHangingSignBlock(woodType, properties)));
         }
 
         public static BlockDefinition<CeilingHangingSignBlock> create(ModRegister register, String name, Properties properties, WoodType woodType, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CeilingHangingSignBlock(woodType, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CeilingHangingSignBlock(woodType, properties)), creativeTab);
         }
 
         private CeilingHangingSigns() {
@@ -55,7 +55,7 @@ public class HangingSigns {
         }
 
         public static BlockDefinition<WallHangingSignBlock> create(ModRegister register, String name, Properties properties, WoodType woodType) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new WallHangingSignBlock(woodType, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new WallHangingSignBlock(woodType, properties)));
         }
 
         private WallHangingSigns() {

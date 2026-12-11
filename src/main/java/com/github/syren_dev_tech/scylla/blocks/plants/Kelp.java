@@ -22,11 +22,11 @@ public class Kelp {
         }
 
         public static BlockDefinition<KelpPlantBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new KelpPlantBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new KelpPlantBlock(properties)));
         }
 
         public static BlockDefinition<KelpPlantBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new KelpPlantBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new KelpPlantBlock(properties)), creativeTab);
         }
 
         private KelpStalks() {
@@ -45,11 +45,11 @@ public class Kelp {
         }
 
         public static BlockDefinition<KelpBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new KelpBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new KelpBlock(properties)));
         }
 
         public static BlockDefinition<KelpBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new KelpBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new KelpBlock(properties)), creativeTab);
         }
 
         private KelpTops() {

@@ -31,7 +31,7 @@ public class CrystalDefinition {
         this.largeCrystal = LargeCrystals.create(register, "large_" + name + "_bud");
         this.fullCrystal = FullCrystals.create(register, name + "_cluster");
 
-        var budProperties = new BuddingCrystalProperties<>(this.smallCrystal.registry, this.mediumCrystal.registry, this.largeCrystal.registry, this.fullCrystal.registry);
+        var budProperties = new BuddingCrystalProperties<>(this.smallCrystal.registry(), this.mediumCrystal.registry(), this.largeCrystal.registry(), this.fullCrystal.registry());
 
         this.buddingBlock = CrystalBudBlocks.create(register, "budding_" + name, budProperties);
         this.block = CrystalBlocks.create(register, name + "_block");
@@ -45,7 +45,7 @@ public class CrystalDefinition {
         this.largeCrystal = LargeCrystals.create(register, "large_" + name + "_bud", creativeTab);
         this.fullCrystal = FullCrystals.create(register, name + "_cluster", creativeTab);
 
-        var budProperties = new BuddingCrystalProperties<>(this.smallCrystal.registry, this.mediumCrystal.registry, this.largeCrystal.registry, this.fullCrystal.registry);
+        var budProperties = new BuddingCrystalProperties<>(this.smallCrystal.registry(), this.mediumCrystal.registry(), this.largeCrystal.registry(), this.fullCrystal.registry());
 
         this.buddingBlock = CrystalBudBlocks.create(register, "budding_" + name, creativeTab, budProperties);
         this.block = CrystalBlocks.create(register, name + "_block", creativeTab);

@@ -19,11 +19,11 @@ public class Bookshelves {
     }
 
     public static BlockDefinition<ChiseledBookShelfBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChiseledBookShelfBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ChiseledBookShelfBlock(properties)));
     }
 
     public static BlockDefinition<ChiseledBookShelfBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChiseledBookShelfBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ChiseledBookShelfBlock(properties)), creativeTab);
     }
 
     private Bookshelves() {

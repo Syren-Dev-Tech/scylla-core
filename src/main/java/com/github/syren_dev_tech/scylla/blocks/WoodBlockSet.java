@@ -1,5 +1,6 @@
 package com.github.syren_dev_tech.scylla.blocks;
 
+import com.github.syren_dev_tech.scylla.blocks.plants.Saplings;
 import com.github.syren_dev_tech.scylla.blocks.plants.leaves.Leaves;
 import com.github.syren_dev_tech.scylla.crops.TreeFeatureBuilder;
 import com.github.syren_dev_tech.scylla.registry.ModRegister;
@@ -44,8 +45,10 @@ public class WoodBlockSet {
         var woodDefinition = create(register, name, sourceLog, sourcePlank, creativeTab);
         var leavesDefinition = Leaves.create(register, name + "_leaves", Properties.ofFullCopy(sourceLeaves), creativeTab);
         var builder = (featureBuilder == null ? TreeFeatureBuilder.create() : featureBuilder).withWood(woodDefinition.logs.log).withLeaves(leavesDefinition);
+        var treeDefinition = builder.build();
+        var saplingDefinition = Saplings.create(register, name + "_sapling", treeDefinition.treeGrower(), creativeTab);
 
-        return new TreeBlockSetDefinition(name, woodDefinition, leavesDefinition, builder);
+        return new TreeBlockSetDefinition(name, woodDefinition, leavesDefinition, saplingDefinition, builder);
     }
 
     public static final TreeBlockSetDefinition createTree(ModRegister register, String name, LogDefinitionProperties logProperties, Properties plankProperties, Properties leavesProperties, ResourceKey<CreativeModeTab> creativeTab) {
@@ -56,8 +59,10 @@ public class WoodBlockSet {
         var woodDefinition = create(register, name, logProperties, plankProperties, creativeTab);
         var leavesDefinition = Leaves.create(register, name + "_leaves", leavesProperties, creativeTab);
         var builder = (featureBuilder == null ? TreeFeatureBuilder.create() : featureBuilder).withWood(woodDefinition.logs.log).withLeaves(leavesDefinition);
+        var treeDefinition = builder.build();
+        var saplingDefinition = Saplings.create(register, name + "_sapling", treeDefinition.treeGrower(), creativeTab);
 
-        return new TreeBlockSetDefinition(name, woodDefinition, leavesDefinition, builder);
+        return new TreeBlockSetDefinition(name, woodDefinition, leavesDefinition, saplingDefinition, builder);
     }
 
     private WoodBlockSet() {

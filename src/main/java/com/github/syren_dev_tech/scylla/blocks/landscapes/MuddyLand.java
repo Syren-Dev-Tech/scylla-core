@@ -19,11 +19,11 @@ public class MuddyLand {
     }
 
     public static BlockDefinition<MudBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new MudBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new MudBlock(properties)));
     }
 
     public static BlockDefinition<MudBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new MudBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new MudBlock(properties)), creativeTab);
     }
 
     private MuddyLand() {

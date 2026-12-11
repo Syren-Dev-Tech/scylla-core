@@ -19,11 +19,11 @@ public class DeadCoral {
     }
 
     public static BlockDefinition<BaseCoralPlantBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BaseCoralPlantBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BaseCoralPlantBlock(properties)));
     }
 
     public static BlockDefinition<BaseCoralPlantBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BaseCoralPlantBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BaseCoralPlantBlock(properties)), creativeTab);
     }
 
     private DeadCoral() {

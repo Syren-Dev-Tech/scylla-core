@@ -95,7 +95,7 @@ public final class PortalSet {
 
         public Definition register() {
             var dimension = Dimensions.create(this.register, this.name).build();
-            var frame = this.register.blockRegistry.register(this.frameName, BlockDefinition.of(() -> new PortalFrameBlock(this.frameProperties, this.keyItem)));
+            var frame = this.register.blockRegistry.registerBlock(this.frameName, BlockDefinition.of(() -> new PortalFrameBlock(this.frameProperties, this.keyItem)));
             BlockDefinition<? extends Block> verticalPortal = null;
             BlockDefinition<? extends Block> horizontalPortal = null;
 

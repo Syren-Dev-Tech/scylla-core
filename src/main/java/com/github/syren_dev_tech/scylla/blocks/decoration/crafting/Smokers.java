@@ -28,11 +28,11 @@ public class Smokers {
     }
 
     public static BlockDefinition<SmokerBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SmokerBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new SmokerBlock(properties)));
     }
 
     public static BlockDefinition<SmokerBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SmokerBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new SmokerBlock(properties)), creativeTab);
     }
 
     private Smokers() {

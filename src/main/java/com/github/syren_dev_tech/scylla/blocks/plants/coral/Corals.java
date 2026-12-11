@@ -36,11 +36,11 @@ public class Corals {
     }
 
     public static BlockDefinition<CoralBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> deadBlock) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CoralBlock(deadBlock.registry.get(), properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CoralBlock(deadBlock.registry().get(), properties)));
     }
 
     public static BlockDefinition<CoralBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> deadBlock, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CoralBlock(deadBlock.registry.get(), properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CoralBlock(deadBlock.registry().get(), properties)), creativeTab);
     }
 
     private Corals() {

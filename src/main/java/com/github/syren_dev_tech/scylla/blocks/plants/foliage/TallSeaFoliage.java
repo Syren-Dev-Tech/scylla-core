@@ -19,11 +19,11 @@ public class TallSeaFoliage {
     }
 
     public static BlockDefinition<TallSeagrassBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TallSeagrassBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TallSeagrassBlock(properties)));
     }
 
     public static BlockDefinition<TallSeagrassBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TallSeagrassBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TallSeagrassBlock(properties)), creativeTab);
     }
 
     private TallSeaFoliage() {

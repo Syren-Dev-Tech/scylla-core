@@ -20,22 +20,22 @@ public class Leaves {
     }
 
     public static BlockDefinition<CustomLeaves> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomLeaves(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CustomLeaves(properties)));
     }
 
     public static BlockDefinition<CustomLeaves> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomLeaves(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CustomLeaves(properties)), creativeTab);
     }
 
     // Adding particles makes the leaves like cherry blossom leaves instead of
     // defaults.
 
     public static BlockDefinition<CustomLeaves> create(ModRegister register, String name, Properties properties, ParticleOptions particles) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomLeaves(properties, particles)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CustomLeaves(properties, particles)));
     }
 
     public static BlockDefinition<CustomLeaves> create(ModRegister register, String name, Properties properties, ParticleOptions particles, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomLeaves(properties, particles)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CustomLeaves(properties, particles)), creativeTab);
     }
 
     private Leaves() {

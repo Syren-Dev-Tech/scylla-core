@@ -31,11 +31,11 @@ public class SandyLand {
     }
 
     public static BlockDefinition<ColoredFallingBlock> create(ModRegister register, String name, Properties properties, ColorRGBA dustColor) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)));
     }
 
     public static BlockDefinition<ColoredFallingBlock> create(ModRegister register, String name, Properties properties, ColorRGBA dustColor, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)), creativeTab);
     }
 
     private SandyLand() {

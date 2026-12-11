@@ -1,6 +1,6 @@
 package com.github.syren_dev_tech.scylla.items.food;
 
-import com.github.syren_dev_tech.scylla.items.ModItem;
+import com.github.syren_dev_tech.scylla.items.factory.SimpleItemFactory;
 import com.github.syren_dev_tech.scylla.registry.ModRegister;
 import com.github.syren_dev_tech.scylla.registry.definitions.ItemDefinition;
 import net.minecraft.resources.ResourceKey;
@@ -42,16 +42,10 @@ public class Foods {
     }
 
     public static final ItemDefinition<Item> create(ModRegister register, String name, Properties properties, FoodProperties food) {
-        var item = ModItem.create(register, name, properties.food(food));
-        register.itemRegistry.foods.put(name, item);
-
-        return item;
+        return SimpleItemFactory.create(register, name, properties, (props) -> new Item(props.food(food)), SimpleItemFactory.RegistryCategory.FOODS);
     }
 
     public static final ItemDefinition<Item> create(ModRegister register, String name, Properties properties, FoodProperties food, ResourceKey<CreativeModeTab> creativeTab) {
-        var item = ModItem.create(register, name, properties.food(food), creativeTab);
-        register.itemRegistry.foods.put(name, item);
-
-        return item;
+        return SimpleItemFactory.create(register, name, properties, creativeTab, (props) -> new Item(props.food(food)), SimpleItemFactory.RegistryCategory.FOODS);
     }
 }

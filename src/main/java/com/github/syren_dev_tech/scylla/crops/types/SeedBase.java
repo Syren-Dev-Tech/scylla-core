@@ -6,6 +6,6 @@ import net.minecraft.world.item.ItemNameBlockItem;
 
 public class SeedBase extends ItemNameBlockItem {
     public SeedBase(BlockDefinition<? extends Block> cropBlock, Properties properties) {
-        super(cropBlock.registry.get(), properties);
+        super(cropBlock.registry().get(), properties);
     }
 }

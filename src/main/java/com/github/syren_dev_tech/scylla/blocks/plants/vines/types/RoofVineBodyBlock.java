@@ -25,6 +25,6 @@ public class RoofVineBodyBlock extends WeepingVinesPlantBlock {
 
     @Override
     protected RoofVineHeadBlock getHeadBlock() {
-        return this.headBlock.registry.get();
+        return this.headBlock.registry().get();
     }
 }

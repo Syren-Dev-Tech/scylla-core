@@ -28,11 +28,11 @@ public class BlastFurnaces {
     }
 
     public static BlockDefinition<BlastFurnaceBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BlastFurnaceBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BlastFurnaceBlock(properties)));
     }
 
     public static BlockDefinition<BlastFurnaceBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BlastFurnaceBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BlastFurnaceBlock(properties)), creativeTab);
     }
 
     private BlastFurnaces() {

@@ -23,11 +23,11 @@ public class Sponges {
         }
 
         public static BlockDefinition<WetSpongeBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new WetSpongeBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new WetSpongeBlock(properties)));
         }
 
         public static BlockDefinition<WetSpongeBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new WetSpongeBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new WetSpongeBlock(properties)), creativeTab);
         }
 
         private WetSponges() {
@@ -38,8 +38,8 @@ public class Sponges {
     // Add sea foliage and liquid to dry sponge after this.
     public static final SpongeDefinition create(ModRegister register, String name, Properties dryProperties, Properties wetProperties) {
         var wet = WetSponges.create(register, "wet_" + name, wetProperties);
-        var dry = register.blockRegistry.register(name, BlockDefinition.of(() -> new Sponge(dryProperties)));
-        dry.registry.get().setWetSponge(wet.registry.get());
+        var dry = register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new Sponge(dryProperties)));
+        dry.registry().get().setWetSponge(wet.registry().get());
 
         return new SpongeDefinition(name, dry, wet);
     }
@@ -47,8 +47,8 @@ public class Sponges {
     // Add sea foliage and liquid to dry sponge after this.
     public static final SpongeDefinition create(ModRegister register, String name, Properties dryProperties, Properties wetProperties, ResourceKey<CreativeModeTab> creativeTab) {
         var wet = WetSponges.create(register, "wet_" + name, wetProperties, creativeTab);
-        var dry = register.blockRegistry.register(name, BlockDefinition.of(() -> new Sponge(dryProperties)), creativeTab);
-        dry.registry.get().setWetSponge(wet.registry.get());
+        var dry = register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new Sponge(dryProperties)), creativeTab);
+        dry.registry().get().setWetSponge(wet.registry().get());
 
         return new SpongeDefinition(name, dry, wet);
     }

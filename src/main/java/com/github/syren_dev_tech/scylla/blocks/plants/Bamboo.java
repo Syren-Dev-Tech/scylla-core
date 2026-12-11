@@ -22,11 +22,11 @@ public class Bamboo {
         }
 
         public static BlockDefinition<BambooStalkBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BambooStalkBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BambooStalkBlock(properties)));
         }
 
         public static BlockDefinition<BambooStalkBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BambooStalkBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BambooStalkBlock(properties)), creativeTab);
         }
 
         private BambooStalks() {
@@ -45,11 +45,11 @@ public class Bamboo {
         }
 
         public static BlockDefinition<BambooSaplingBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BambooSaplingBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BambooSaplingBlock(properties)));
         }
 
         public static BlockDefinition<BambooSaplingBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BambooSaplingBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BambooSaplingBlock(properties)), creativeTab);
         }
 
         private BambooSaplings() {

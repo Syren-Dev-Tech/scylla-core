@@ -28,11 +28,11 @@ public class Beds {
     }
 
     public static BlockDefinition<BedBlock> create(ModRegister register, String name, DyeColor color, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BedBlock(color, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BedBlock(color, properties)));
     }
 
     public static BlockDefinition<BedBlock> create(ModRegister register, String name, DyeColor color, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BedBlock(color, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BedBlock(color, properties)), creativeTab);
     }
 
     private Beds() {

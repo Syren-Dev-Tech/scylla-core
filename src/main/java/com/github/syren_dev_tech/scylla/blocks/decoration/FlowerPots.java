@@ -26,19 +26,19 @@ public class FlowerPots {
         // Can't use "create" methods here because null is allowed for creative tabs.
 
         public static BlockDefinition<FlowerPotBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> flower) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FlowerPotBlock(null, flower.registry, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new FlowerPotBlock(null, flower.registry(), properties)));
         }
 
         public static BlockDefinition<FlowerPotBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> flower, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FlowerPotBlock(null, flower.registry, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new FlowerPotBlock(null, flower.registry(), properties)), creativeTab);
         }
 
         public static BlockDefinition<FlowerPotBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> flower, @Nullable BlockDefinition<FlowerPotBlock> emptyPot) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FlowerPotBlock(emptyPot != null ? emptyPot.registry : null, flower.registry, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new FlowerPotBlock(emptyPot != null ? emptyPot.registry() : null, flower.registry(), properties)));
         }
 
         public static BlockDefinition<FlowerPotBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> flower, @Nullable BlockDefinition<FlowerPotBlock> emptyPot, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FlowerPotBlock(emptyPot != null ? emptyPot.registry : null, flower.registry, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new FlowerPotBlock(emptyPot != null ? emptyPot.registry() : null, flower.registry(), properties)), creativeTab);
         }
 
         public static List<BlockDefinition<FlowerPotBlock>> create(ModRegister register, String name, List<BlockDefinition<Block>> flowers) {
@@ -71,11 +71,11 @@ public class FlowerPots {
     }
 
     public static BlockDefinition<FlowerPotBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new FlowerPotBlock(null, () -> Blocks.AIR, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new FlowerPotBlock(null, () -> Blocks.AIR, properties)));
     }
 
     public static BlockDefinition<FlowerPotBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new FlowerPotBlock(null, () -> Blocks.AIR, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new FlowerPotBlock(null, () -> Blocks.AIR, properties)), creativeTab);
     }
 
     private FlowerPots() {

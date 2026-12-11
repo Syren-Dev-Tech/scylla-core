@@ -6,12 +6,13 @@ import com.github.syren_dev_tech.hydra.animation.AnimationController;
 import com.github.syren_dev_tech.hydra.animation.AnimatableManager.ControllerRegistrar;
 import com.github.syren_dev_tech.hydra.util.HydraUtil;
 import com.github.syren_dev_tech.scylla.ScyllaCommon;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.github.syren_dev_tech.scylla.mobs.CreatureBuilder;
-import com.github.syren_dev_tech.scylla.mobs.CreatureBuilder.NbtDataType;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.regex.Pattern;
+import com.github.syren_dev_tech.scylla.mobs.creatures.CustomCreature;
+import com.github.syren_dev_tech.scylla.mobs.creatures.CreatureState;
+import com.github.syren_dev_tech.scylla.mobs.creatures.AnimationDefinition;
+import com.github.syren_dev_tech.scylla.nbt.NbtDataType;
+import com.github.syren_dev_tech.scylla.registry.ModRegister;
+import com.github.syren_dev_tech.scylla.utils.StringUtils;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
@@ -30,6 +31,10 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.level.Level;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Pattern;
 
 public class CustomCreature extends PathfinderMob implements HydraEntity { // NOSONAR - Ignore parent class limit
 
@@ -40,17 +45,17 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
     private static final Pattern TAB_SPLIT_PATTERN = Pattern.compile("\\t");
     private static final Pattern PATH_SPLIT_PATTERN = Pattern.compile("\\.");
 
-    private final CreatureBuilder<CustomCreature> builder;
+    private final CreatureConfiguration<CustomCreature> configuration;
     private final AnimatableInstanceCache cache;
     private final CreatureState<CustomCreature> state;
     private CompoundTag customData = new CompoundTag();
 
-    public CustomCreature(EntityType<? extends PathfinderMob> type, Level worldIn, CreatureBuilder<CustomCreature> builder) {
+    public CustomCreature(EntityType<? extends PathfinderMob> type, Level worldIn, CreatureConfiguration<CustomCreature> configuration) {
         super(type, worldIn);
 
         this.cache = HydraUtil.createInstanceCache(this);
-        this.builder = builder;
-        this.state = new CreatureState<>(builder);
+        this.configuration = configuration;
+        this.state = new CreatureState<>(configuration);
 
         this.registerGoalsFromBuilder();
     }
@@ -82,8 +87,8 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
         return this.state;
     }
 
-    public CreatureBuilder<CustomCreature> getBuilder() {
-        return builder;
+    public CreatureConfiguration<CustomCreature> getConfiguration() {
+        return configuration;
     }
 
     public void setCustomNbt(String path, Object value) {
@@ -91,9 +96,9 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
             return;
         }
 
-        boolean shouldSync = this.builder.getSyncedNbtFields().contains(path);
+        boolean shouldSync = this.configuration.syncedNbtFields().contains(path);
 
-        NbtDataType expectedType = this.builder.getNbtFieldType(path);
+        NbtDataType expectedType = this.configuration.nbtSchema().get(path);
         if (expectedType == null) {
             throw new IllegalArgumentException("No NBT schema field registered for path: " + path);
         }
@@ -122,7 +127,7 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
             return null;
         }
 
-        NbtDataType expectedType = this.builder.getNbtFieldType(path);
+        NbtDataType expectedType = this.configuration.nbtSchema().get(path);
         if (expectedType != null) {
             return this.readValue(expectedType, valueTag);
         }
@@ -268,7 +273,7 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
     }
 
     private void registerGoalsFromBuilder() {
-        builder.getGoals().forEach(goalFunc -> {
+        this.configuration.goals().forEach(goalFunc -> {
             var goal = goalFunc.apply(this);
             this.goalSelector.addGoal(goal.getWeight(), goal);
         });
@@ -276,7 +281,7 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
 
     @Override
     public void registerControllers(ControllerRegistrar controllers) {
-        builder.getAnimators().forEach((name, handler) -> {
+        this.configuration.animators().forEach((name, handler) -> {
             Animator<CustomCreature> animator = new Animator<>(name, handler);
             this.getState().setAnimator(name, animator);
             controllers.add(new AnimationController<>(this, name, 10, animator::apply));
@@ -304,12 +309,12 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
     }
 
     private String serializeSyncedCustomData() {
-        if (this.builder.getSyncedNbtFields().isEmpty()) {
+        if (this.configuration.syncedNbtFields().isEmpty()) {
             return "";
         }
 
         CompoundTag syncedSubset = new CompoundTag();
-        for (String path : this.builder.getSyncedNbtFields()) {
+        for (String path : this.configuration.syncedNbtFields()) {
             Tag valueTag = this.getNestedTag(path);
             if (valueTag != null) {
                 this.putNestedTag(syncedSubset, path, valueTag.copy());
@@ -339,63 +344,10 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
         this.clearSyncedCustomDataPaths();
     }
 
-    private String serializeForcedAnimations() {
-        StringBuilder encoded = new StringBuilder();
-
-        for (Map.Entry<String, AnimationDefinition> entry : this.getState().getForcedAnimationsSnapshot().entrySet()) {
-            AnimationDefinition definition = entry.getValue();
-
-            if (definition == null || definition.animation() == null || definition.animation().isEmpty()) {
-                continue;
-            }
-
-            if (!encoded.isEmpty()) {
-                encoded.append('\n');
-            }
-
-            encoded.append(entry.getKey()).append('\t').append(definition.animation()).append('\t').append(definition.loop() ? '1' : '0');
-        }
-
-        return encoded.toString();
-    }
-
-    private Map<String, AnimationDefinition> deserializeForcedAnimations(String encoded) {
-        Map<String, AnimationDefinition> animations = new HashMap<>();
-
-        if (encoded == null || encoded.isEmpty()) {
-            return animations;
-        }
-
-        for (String entry : NEWLINE_SPLIT_PATTERN.split(encoded)) {
-            if (!entry.isEmpty()) {
-                String[] parts = TAB_SPLIT_PATTERN.split(entry, 3);
-                if (parts.length >= 3 && !parts[0].isEmpty() && !parts[1].isEmpty()) {
-                    animations.put(parts[0], new AnimationDefinition(parts[1], "1".equals(parts[2])));
-                }
-            }
-        }
-
-        return animations;
-    }
-
-    private void validateCustomDataAgainstSchema() {
-        for (Map.Entry<String, NbtDataType> entry : this.builder.getNbtSchema().entrySet()) {
-            String path = entry.getKey();
-            NbtDataType expectedType = entry.getValue();
-            Tag valueTag = this.getNestedTag(path);
-
-            if (valueTag != null && !this.isTagTypeCompatible(expectedType, valueTag)) {
-                ScyllaCommon.LOGGER.warn("Removing invalid custom NBT '{}' on entity '{}' (expected {}, got tag id {})", path, this.getType(), expectedType, valueTag.getId());
-                this.removeNestedTag(path);
-            }
-        }
-    }
-
     private void mergeSyncedCustomData(CompoundTag syncedSubset) {
-        for (String path : this.builder.getSyncedNbtFields()) {
+        for (String path : this.configuration.syncedNbtFields()) {
             Tag valueTag = this.getNestedTag(syncedSubset, path);
-            NbtDataType expectedType = this.builder.getNbtFieldType(path);
-
+            NbtDataType expectedType = this.configuration.nbtSchema().get(path);
             if (valueTag == null || expectedType == null || !this.isTagTypeCompatible(expectedType, valueTag)) {
                 this.removeNestedTag(this.customData, path);
                 continue;
@@ -406,7 +358,7 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
     }
 
     private void clearSyncedCustomDataPaths() {
-        for (String path : this.builder.getSyncedNbtFields()) {
+        for (String path : this.configuration.syncedNbtFields()) {
             this.removeNestedTag(this.customData, path);
         }
     }
@@ -577,6 +529,56 @@ public class CustomCreature extends PathfinderMob implements HydraEntity { // NO
         }
 
         current.remove(parts[parts.length - 1]);
+    }
+
+    private void validateCustomDataAgainstSchema() {
+        java.util.List<String> keysToRemove = new java.util.ArrayList<>();
+        for (String key : this.customData.getAllKeys()) {
+            Tag tag = this.customData.get(key);
+            NbtDataType expectedType = this.configuration.nbtSchema().get(key);
+            if (expectedType != null) {
+                if (!this.isTagTypeCompatible(expectedType, tag)) {
+                    ScyllaCommon.LOGGER.warn("NBT field '{}' in entity '{}' is not compatible with expected type {}", key, this.getType(), expectedType);
+                    keysToRemove.add(key);
+                }
+            }
+        }
+        for (String key : keysToRemove) {
+            this.removeNestedTag(key);
+        }
+    }
+
+    private String serializeForcedAnimations() {
+        if (this.state.getForcedAnimationsSnapshot().isEmpty()) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (var entry : this.state.getForcedAnimationsSnapshot().entrySet()) {
+            if (sb.length() > 0) sb.append(",");
+            sb.append(entry.getKey())
+              .append(":")
+              .append(entry.getValue().animation())
+              .append(":")
+              .append(entry.getValue().loop() ? "1" : "0");
+        }
+        return sb.toString();
+    }
+
+    private java.util.Map<String, AnimationDefinition> deserializeForcedAnimations(String animations) {
+        java.util.Map<String, AnimationDefinition> animationsMap = new java.util.HashMap<>();
+        if (animations == null || animations.isEmpty()) {
+            return animationsMap;
+        }
+
+        String[] parts = animations.split(",");
+        for (String part : parts) {
+            String[] subParts = part.split(":");
+            if (subParts.length == 3) {
+                animationsMap.put(subParts[0], new AnimationDefinition(subParts[1], subParts[2].equals("1")));
+            }
+        }
+        return animationsMap;
     }
 
 }

@@ -19,11 +19,11 @@ public class NoteBlocks {
     }
 
     public static BlockDefinition<NoteBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new NoteBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new NoteBlock(properties)));
     }
 
     public static BlockDefinition<NoteBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new NoteBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new NoteBlock(properties)), creativeTab);
     }
 
     private NoteBlocks() {

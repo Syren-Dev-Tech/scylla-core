@@ -66,6 +66,6 @@ public class PlacedFeatureRegistry {
     }
 
     // private static void register(BootstapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {
-    // context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
+    // context.registerBlock(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
     // }
 }

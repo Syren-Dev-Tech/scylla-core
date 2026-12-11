@@ -33,11 +33,11 @@ public class Torches {
         }
 
         public static BlockDefinition<TorchBlock> create(ModRegister register, String name, Properties properties, SimpleParticleType particle) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new TorchBlock(particle, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TorchBlock(particle, properties)));
         }
 
         public static BlockDefinition<TorchBlock> create(ModRegister register, String name, Properties properties, SimpleParticleType particle, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new TorchBlock(particle, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TorchBlock(particle, properties)), creativeTab);
         }
 
         private StandingTorches() {
@@ -64,11 +64,11 @@ public class Torches {
         }
 
         public static BlockDefinition<WallTorchBlock> create(ModRegister register, String name, Properties properties, SimpleParticleType particle) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new WallTorchBlock(particle, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new WallTorchBlock(particle, properties)));
         }
 
         public static BlockDefinition<WallTorchBlock> create(ModRegister register, String name, Properties properties, SimpleParticleType particle, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new WallTorchBlock(particle, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new WallTorchBlock(particle, properties)), creativeTab);
         }
 
         private WallTorches() {

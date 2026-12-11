@@ -25,11 +25,11 @@ public class CreativeTabDefinition {
         this.key = ResourceKey.create(Registries.CREATIVE_MODE_TAB, new ResourcePath(register.modId, name).get());
 
         var builder = CreativeModeTab.builder();
-        builder.icon(() -> item.registry.get().getDefaultInstance());
+        builder.icon(() -> item.registry().get().getDefaultInstance());
         builder.title(Component.translatable(this.key.location().toString()));
         builder.displayItems((params, output) -> {
             for (var tabItem : this.tabItems.values()) {
-                output.accept(tabItem.registry.get().getDefaultInstance());
+                output.accept(tabItem.registry().get().getDefaultInstance());
             }
         });
 
@@ -37,7 +37,7 @@ public class CreativeTabDefinition {
     }
 
     public void addItem(ItemDefinition<?> item) {
-        this.tabItems.put(item.name, item);
+        this.tabItems.put(item.name(), item);
     }
 
     public List<ItemDefinition<?>> getItems() {

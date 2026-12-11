@@ -19,11 +19,11 @@ public class CrystalBlocks {
     }
 
     public static BlockDefinition<AmethystBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new AmethystBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new AmethystBlock(properties)));
     }
 
     public static BlockDefinition<AmethystBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new AmethystBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new AmethystBlock(properties)), creativeTab);
     }
 
     private CrystalBlocks() {

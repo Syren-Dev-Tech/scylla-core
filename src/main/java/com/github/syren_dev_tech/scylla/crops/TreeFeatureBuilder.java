@@ -10,6 +10,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.FeatureSize;
@@ -36,6 +37,7 @@ public class TreeFeatureBuilder {
     private final List<TreeDecorator> decorators = new ArrayList<>();
     private final List<PlacementModifier> placementModifiers = new ArrayList<>(List.of(CountPlacement.of(1), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(0), VerticalAnchor.top()), BiomeFilter.biome()));
     private TagKey<Biome> biomeTag = BiomeTags.IS_OVERWORLD;
+    private TreeGrower treeGrower = null;
 
     private TreeFeatureBuilder() {}
 
@@ -103,16 +105,21 @@ public class TreeFeatureBuilder {
         return this;
     }
 
+    public TreeFeatureBuilder withTreeGrower(TreeGrower treeGrower) {
+        this.treeGrower = treeGrower;
+        return this;
+    }
+
     public TreeFeatureDefinition build() {
-        TreeConfiguration.TreeConfigurationBuilder treeBuilder = new TreeConfiguration.TreeConfigurationBuilder(BlockStateProvider.simple(this.wood.registry.get()), this.trunkPlacer, BlockStateProvider.simple(this.leaves.registry.get()), this.foliagePlacer, this.featureSize);
+        TreeConfiguration.TreeConfigurationBuilder treeBuilder = new TreeConfiguration.TreeConfigurationBuilder(BlockStateProvider.simple(this.wood.registry().get()), this.trunkPlacer, BlockStateProvider.simple(this.leaves.registry().get()), this.foliagePlacer, this.featureSize);
 
         if (!this.decorators.isEmpty()) {
             treeBuilder.decorators(List.copyOf(this.decorators));
         }
 
-        return new TreeFeatureDefinition(treeBuilder.build(), List.copyOf(this.placementModifiers), this.biomeTag);
+        return new TreeFeatureDefinition(treeBuilder.build(), List.copyOf(this.placementModifiers), this.biomeTag, this.treeGrower);
     }
 
-    public record TreeFeatureDefinition(TreeConfiguration configuration, List<PlacementModifier> placementModifiers, TagKey<Biome> biomeTag) {
+    public record TreeFeatureDefinition(TreeConfiguration configuration, List<PlacementModifier> placementModifiers, TagKey<Biome> biomeTag, TreeGrower treeGrower) {
     }
 }

@@ -21,11 +21,11 @@ public class Paths {
     }
 
     public static BlockDefinition<DirtPathBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new DirtPathBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new DirtPathBlock(properties)));
     }
 
     public static BlockDefinition<DirtPathBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new DirtPathBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new DirtPathBlock(properties)), creativeTab);
     }
 
     private Paths() {

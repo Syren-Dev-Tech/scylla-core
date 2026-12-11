@@ -1,5 +1,7 @@
 package com.github.syren_dev_tech.scylla.items.tools;
 
+import com.github.syren_dev_tech.scylla.items.factory.TieredItemFactory;
+import com.github.syren_dev_tech.scylla.items.factory.TieredItemFactory.RegistryCategory;
 import com.github.syren_dev_tech.scylla.registry.ModRegister;
 import com.github.syren_dev_tech.scylla.registry.definitions.ItemDefinition;
 import net.minecraft.resources.ResourceKey;
@@ -13,33 +15,22 @@ public class Axes {
 
     private Axes() {}
 
-    public static final ItemDefinition<AxeItem> create(ModRegister register, String name) {
-        return create(register, name, new Properties(), Tiers.IRON);
+    public static ItemDefinition<AxeItem> create(ModRegister register, String name, Properties properties, Tier tier) {
+        return register.itemRegistry.create(name, (p) -> new AxeItem(tier, p))
+                .properties(properties)
+                .tier(tier)
+                .tieredConstructor((t, p) -> new AxeItem(t, p))
+                .category(RegistryCategory.TOOLS)
+                .build();
     }
 
-    public static final ItemDefinition<AxeItem> create(ModRegister register, String name, ResourceKey<CreativeModeTab> creativeTab) {
-        return create(register, name, new Properties(), Tiers.IRON, creativeTab);
-    }
-
-    public static final ItemDefinition<AxeItem> create(ModRegister register, String name, Properties properties) {
-        return create(register, name, properties, Tiers.IRON);
-    }
-
-    public static final ItemDefinition<AxeItem> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return create(register, name, properties, Tiers.IRON, creativeTab);
-    }
-
-    public static final ItemDefinition<AxeItem> create(ModRegister register, String name, Properties properties, Tier tier) {
-        var axe = register.itemRegistry.register(name, () -> new AxeItem(tier, properties));
-        register.itemRegistry.tools.put(name, axe);
-
-        return axe;
-    }
-
-    public static final ItemDefinition<AxeItem> create(ModRegister register, String name, Properties properties, Tier tier, ResourceKey<CreativeModeTab> creativeTab) {
-        var axe = register.itemRegistry.register(name, () -> new AxeItem(tier, properties), creativeTab);
-        register.itemRegistry.tools.put(name, axe);
-
-        return axe;
+    public static ItemDefinition<AxeItem> create(ModRegister register, String name, Properties properties, Tier tier, ResourceKey<CreativeModeTab> creativeTab) {
+        return register.itemRegistry.create(name, (p) -> new AxeItem(tier, p))
+                .properties(properties)
+                .tier(tier)
+                .tieredConstructor((t, p) -> new AxeItem(t, p))
+                .creativeTab(creativeTab)
+                .category(RegistryCategory.TOOLS)
+                .build();
     }
 }

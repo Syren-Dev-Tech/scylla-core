@@ -29,11 +29,11 @@ public class FallingBlocks {
     }
 
     public static BlockDefinition<ColoredFallingBlock> create(ModRegister register, String name, ColorRGBA dustColor, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)));
     }
 
     public static BlockDefinition<ColoredFallingBlock> create(ModRegister register, String name, ColorRGBA dustColor, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ColoredFallingBlock(dustColor, properties)), creativeTab);
     }
 
     private FallingBlocks() {

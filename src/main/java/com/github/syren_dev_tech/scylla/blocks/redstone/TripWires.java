@@ -21,11 +21,11 @@ public class TripWires {
         }
 
         public static BlockDefinition<TripWireHookBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new TripWireHookBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TripWireHookBlock(properties)));
         }
 
         public static BlockDefinition<TripWireHookBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new TripWireHookBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TripWireHookBlock(properties)), creativeTab);
         }
 
         private TripWireHooks() {
@@ -42,11 +42,11 @@ public class TripWires {
     }
 
     public static BlockDefinition<TripWireBlock> create(ModRegister register, String name, TripWireHookBlock hookBlock, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TripWireBlock(hookBlock, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TripWireBlock(hookBlock, properties)));
     }
 
     public static BlockDefinition<TripWireBlock> create(ModRegister register, String name, TripWireHookBlock hookBlock, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TripWireBlock(hookBlock, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TripWireBlock(hookBlock, properties)), creativeTab);
     }
 
     private TripWires() {

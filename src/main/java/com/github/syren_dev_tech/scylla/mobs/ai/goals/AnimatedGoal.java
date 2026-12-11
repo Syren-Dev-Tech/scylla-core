@@ -6,8 +6,13 @@ import java.util.List;
 import java.util.Map;
 import com.github.syren_dev_tech.scylla.ScyllaCommon;
 import com.github.syren_dev_tech.scylla.mobs.creatures.CustomCreature;
+import com.github.syren_dev_tech.scylla.utils.StringUtils;
 import com.github.syren_dev_tech.scylla.mobs.ai.AIGoal;
+import com.github.syren_dev_tech.scylla.mobs.ai.AIGoalDefinition;
 import com.github.syren_dev_tech.scylla.mobs.ai.AIGoalDefinition.WeightedAnimation;
+import com.github.syren_dev_tech.scylla.mobs.client.TextureDefinition;
+import com.github.syren_dev_tech.scylla.mobs.creatures.AnimationDefinition;
+import com.github.syren_dev_tech.scylla.mobs.creatures.CreatureState;
 import net.minecraft.world.entity.Mob;
 
 public class AnimatedGoal<T extends CustomCreature> extends AIGoal {
@@ -29,7 +34,7 @@ public class AnimatedGoal<T extends CustomCreature> extends AIGoal {
 
         if (possibleAnimations != null) {
             for (String animation : possibleAnimations) {
-                if (animation != null && !animation.isEmpty()) {
+                if (StringUtils.isValid(animation)) {
                     validAnimations.add(WeightedAnimation.of(animation));
                 }
             }
@@ -43,7 +48,7 @@ public class AnimatedGoal<T extends CustomCreature> extends AIGoal {
     }
 
     public AnimatedGoal<T> withAnimation(String animatorName, String movingAnimation, String idleAnimation) {
-        if (animatorName == null || animatorName.isEmpty()) {
+        if (!StringUtils.isValid(animatorName)) {
             return this;
         }
 
@@ -101,7 +106,7 @@ public class AnimatedGoal<T extends CustomCreature> extends AIGoal {
 
             String animation = this.isMoving() ? animationSet.movingAnimation() : animationSet.idleAnimation();
 
-            if (animation == null || animation.isEmpty()) {
+            if (!StringUtils.isValid(animation)) {
                 creature.clearRequestedAnimation(animatorName, this);
                 return;
             }
@@ -114,12 +119,12 @@ public class AnimatedGoal<T extends CustomCreature> extends AIGoal {
 
             String animation = this.selectedAnimations.get(animatorName);
 
-            if ((animation == null || animation.isEmpty()) && !possibleAnimations.isEmpty()) {
+            if ((!StringUtils.isValid(animation)) && !possibleAnimations.isEmpty()) {
                 animation = chooseRandom(possibleAnimations);
                 this.selectedAnimations.put(animatorName, animation);
             }
 
-            if (animation == null || animation.isEmpty()) {
+            if (!StringUtils.isValid(animation)) {
                 creature.clearRequestedAnimation(animatorName, this);
                 return;
             }
@@ -189,14 +194,14 @@ public class AnimatedGoal<T extends CustomCreature> extends AIGoal {
     }
 
     private AnimatedGoal<T> setAnimationOptions(String animatorName, List<WeightedAnimation> possibleAnimations) {
-        if (animatorName == null || animatorName.isEmpty()) {
+        if (!StringUtils.isValid(animatorName)) {
             return this;
         }
 
         List<WeightedAnimation> validAnimations = new ArrayList<>();
         if (possibleAnimations != null) {
             for (WeightedAnimation animation : possibleAnimations) {
-                if (animation != null && animation.animation() != null && !animation.animation().isEmpty() && animation.weight() > 0) {
+                if (animation != null && StringUtils.isValid(animation.animation()) && animation.weight() > 0) {
                     validAnimations.add(animation);
                 }
             }
@@ -213,7 +218,7 @@ public class AnimatedGoal<T extends CustomCreature> extends AIGoal {
     }
 
     private String normalizeAnimationName(String animation) {
-        return animation == null || animation.isEmpty() ? null : animation;
+        return !StringUtils.isValid(animation) ? null : animation;
     }
 
     private record MovementAnimationSet(String movingAnimation, String idleAnimation) {

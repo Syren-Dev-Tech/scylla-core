@@ -14,7 +14,7 @@ public class RoofVineHeadBlock extends WeepingVinesBlock {
 
     public RoofVineHeadBlock(Properties properties, BlockDefinition<Block> bodyBlock) {
         super(properties);
-        this.bodyBlock = bodyBlock.registry.get();
+        this.bodyBlock = bodyBlock.registry().get();
     }
 
     public RoofVineHeadBlock(Properties properties) {

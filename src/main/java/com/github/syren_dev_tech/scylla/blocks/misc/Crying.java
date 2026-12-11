@@ -19,11 +19,11 @@ public class Crying {
     }
 
     public static BlockDefinition<CryingObsidianBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CryingObsidianBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CryingObsidianBlock(properties)));
     }
 
     public static BlockDefinition<CryingObsidianBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CryingObsidianBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CryingObsidianBlock(properties)), creativeTab);
     }
 
     private Crying() {

@@ -19,11 +19,11 @@ public class EnderChests {
     }
 
     public static BlockDefinition<EnderChestBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new EnderChestBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new EnderChestBlock(properties)));
     }
 
     public static BlockDefinition<EnderChestBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new EnderChestBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new EnderChestBlock(properties)), creativeTab);
     }
 
     private EnderChests() {

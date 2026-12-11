@@ -19,11 +19,11 @@ public class Targets {
     }
 
     public static BlockDefinition<TargetBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TargetBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TargetBlock(properties)));
     }
 
     public static BlockDefinition<TargetBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TargetBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TargetBlock(properties)), creativeTab);
     }
 
     private Targets() {

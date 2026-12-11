@@ -36,11 +36,11 @@ public class FanCorals {
     }
 
     public static BlockDefinition<CoralFanBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> deadBlock) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CoralFanBlock(deadBlock.registry.get(), properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CoralFanBlock(deadBlock.registry().get(), properties)));
     }
 
     public static BlockDefinition<CoralFanBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> deadBlock, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CoralFanBlock(deadBlock.registry.get(), properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CoralFanBlock(deadBlock.registry().get(), properties)), creativeTab);
     }
 
     private FanCorals() {

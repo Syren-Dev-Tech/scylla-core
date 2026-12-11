@@ -19,11 +19,11 @@ public class LightningRod {
     }
 
     public static BlockDefinition<LightningRodBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new LightningRodBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new LightningRodBlock(properties)));
     }
 
     public static BlockDefinition<LightningRodBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new LightningRodBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new LightningRodBlock(properties)), creativeTab);
     }
 
     private LightningRod() {

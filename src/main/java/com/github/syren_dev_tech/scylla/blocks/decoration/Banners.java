@@ -40,11 +40,11 @@ public class Banners {
         }
 
         public static BlockDefinition<BannerBlock> create(ModRegister register, String name, Properties properties, DyeColor color) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BannerBlock(color, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BannerBlock(color, properties)));
         }
 
         public static BlockDefinition<BannerBlock> create(ModRegister register, String name, Properties properties, DyeColor color, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new BannerBlock(color, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BannerBlock(color, properties)), creativeTab);
         }
 
         private StandingBanners() {
@@ -79,11 +79,11 @@ public class Banners {
         }
 
         public static BlockDefinition<WallBannerBlock> create(ModRegister register, String name, Properties properties, DyeColor color) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new WallBannerBlock(color, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new WallBannerBlock(color, properties)));
         }
 
         public static BlockDefinition<WallBannerBlock> create(ModRegister register, String name, Properties properties, DyeColor color, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new WallBannerBlock(color, properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new WallBannerBlock(color, properties)), creativeTab);
         }
 
         private WallBanners() {

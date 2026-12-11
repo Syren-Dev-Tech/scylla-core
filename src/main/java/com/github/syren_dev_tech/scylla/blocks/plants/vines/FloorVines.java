@@ -39,11 +39,11 @@ public class FloorVines {
         }
 
         public static BlockDefinition<FloorVineBodyBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<FloorVineHeadBlock> headBlock) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FloorVineBodyBlock(properties, headBlock.registry.get())));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new FloorVineBodyBlock(properties, headBlock.registry().get())));
         }
 
         public static BlockDefinition<FloorVineBodyBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<FloorVineHeadBlock> headBlock, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FloorVineBodyBlock(properties, headBlock.registry.get())), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new FloorVineBodyBlock(properties, headBlock.registry().get())), creativeTab);
         }
 
         private FloorVineBodies() {
@@ -78,11 +78,11 @@ public class FloorVines {
         }
 
         public static BlockDefinition<FloorVineHeadBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> bodyBlock) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FloorVineHeadBlock(properties, bodyBlock.registry.get())));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new FloorVineHeadBlock(properties, bodyBlock.registry().get())));
         }
 
         public static BlockDefinition<FloorVineHeadBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> bodyBlock, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new FloorVineHeadBlock(properties, bodyBlock.registry.get())), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new FloorVineHeadBlock(properties, bodyBlock.registry().get())), creativeTab);
         }
 
         private FloorVineTips() {
@@ -101,7 +101,7 @@ public class FloorVines {
     public static final TowerPlantDefinition create(ModRegister register, String name, Properties topProperties, Properties bodyProperties) {
         var top = FloorVineTips.create(register, name, topProperties);
         var body = FloorVineBodies.create(register, name + "_plant", bodyProperties, top);
-        top.registry.get().setBodyBlock(body.registry.get());
+        top.registry().get().setBodyBlock(body.registry().get());
 
         return new TowerPlantDefinition(name, body, top);
     }
@@ -109,7 +109,7 @@ public class FloorVines {
     public static final TowerPlantDefinition create(ModRegister register, String name, Properties topProperties, Properties bodyProperties, ResourceKey<CreativeModeTab> creativeTab) {
         var top = FloorVineTips.create(register, name, topProperties, creativeTab);
         var body = FloorVineBodies.create(register, name + "_plant", bodyProperties, top, creativeTab);
-        top.registry.get().setBodyBlock(body.registry.get());
+        top.registry().get().setBodyBlock(body.registry().get());
 
         return new TowerPlantDefinition(name, body, top);
     }

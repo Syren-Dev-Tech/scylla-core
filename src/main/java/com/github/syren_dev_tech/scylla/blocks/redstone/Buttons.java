@@ -28,11 +28,11 @@ public class Buttons {
     }
 
     public static BlockDefinition<ButtonBase> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ButtonBase(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ButtonBase(properties)));
     }
 
     public static BlockDefinition<ButtonBase> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ButtonBase(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ButtonBase(properties)), creativeTab);
     }
 
     private Buttons() {

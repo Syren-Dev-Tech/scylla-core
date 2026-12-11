@@ -29,11 +29,11 @@ public class Chests {
     }
 
     public static final <T extends ChestBlockEntity> BlockDefinition<ChestBlock> create(ModRegister register, String name, Properties properties, BlockEntityType<T> blockEntityType) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChestBlock(properties, () -> blockEntityType)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ChestBlock(properties, () -> blockEntityType)));
     }
 
     public static final <T extends ChestBlockEntity> BlockDefinition<ChestBlock> create(ModRegister register, String name, Properties properties, BlockEntityType<T> blockEntityType, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChestBlock(properties, () -> blockEntityType)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ChestBlock(properties, () -> blockEntityType)), creativeTab);
     }
 
     private Chests() {

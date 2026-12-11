@@ -60,6 +60,6 @@ public class CropProperties {
     }
 
     public Block getSoilBlock() {
-        return this.soilBlock.registry.get();
+        return this.soilBlock.registry().get();
     }
 }

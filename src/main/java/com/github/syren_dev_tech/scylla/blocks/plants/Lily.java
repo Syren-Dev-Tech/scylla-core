@@ -19,11 +19,11 @@ public class Lily {
     }
 
     public static BlockDefinition<WaterlilyBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new WaterlilyBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new WaterlilyBlock(properties)));
     }
 
     public static BlockDefinition<WaterlilyBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new WaterlilyBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new WaterlilyBlock(properties)), creativeTab);
     }
 
     private Lily() {

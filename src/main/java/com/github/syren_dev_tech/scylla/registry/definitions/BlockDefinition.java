@@ -8,23 +8,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
-public class BlockDefinition<T extends Block> {
-    public final String name;
-    public final Supplier<T> registry;
-    public final ResourceKey<Block> resourceKey;
+public record BlockDefinition<T extends Block>(String name, Supplier<T> registry, ResourceKey<Block> resourceKey) {
 
-    public BlockDefinition(ModRegister modRegister, String name, Supplier<T> registry) {
-        this.registry = registry;
-
-        if (modRegister == null) {
-            this.name = null;
-            this.resourceKey = null;
-
-            return;
-        }
-
-        this.name = name;
-        this.resourceKey = ResourceKey.create(Registries.BLOCK, new ResourcePath(modRegister.modId, name).get());
+    public BlockDefinition(String modId, String name, Supplier<T> registry) {
+        this(
+            name,
+            registry,
+            ResourceKey.create(Registries.BLOCK, new ResourcePath(modId, name).get())
+        );
     }
 
     public Properties properties() {

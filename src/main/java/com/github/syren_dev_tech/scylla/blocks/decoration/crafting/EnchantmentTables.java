@@ -28,11 +28,11 @@ public class EnchantmentTables {
     }
 
     public static BlockDefinition<EnchantingTableBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new EnchantingTableBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new EnchantingTableBlock(properties)));
     }
 
     public static BlockDefinition<EnchantingTableBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new EnchantingTableBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new EnchantingTableBlock(properties)), creativeTab);
     }
 
     private EnchantmentTables() {

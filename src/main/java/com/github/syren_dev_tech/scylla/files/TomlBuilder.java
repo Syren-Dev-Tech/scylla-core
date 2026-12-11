@@ -3,6 +3,7 @@ package com.github.syren_dev_tech.scylla.files;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
+import com.github.syren_dev_tech.scylla.utils.StringUtils;
 
 /**
  * A robust TomlBuilder that supports Schema definition, nested tables, comments, and type safety.
@@ -34,6 +35,9 @@ public class TomlBuilder {
     private final String prefix;
 
     // Constructor for the root builder
+    /**
+     * Constructs a new TomlBuilder with a root table.
+     */
     public TomlBuilder() {
         this.rootNode = new TomlNode("root", TomlType.TABLE);
         this.currentScope = this.rootNode;
@@ -41,6 +45,13 @@ public class TomlBuilder {
     }
 
     // Private constructor used for creating sub-builders (nested tables)
+    /**
+     * Private constructor used for creating sub-builders (nested tables).
+     *
+     * @param root         The root node of the builder.
+     * @param currentScope The current scope (table) being built.
+     * @param prefix       The prefix representing the path to the current scope.
+     */
     private TomlBuilder(TomlNode root, TomlNode currentScope, String prefix) {
         this.rootNode = root;
         this.currentScope = currentScope;
@@ -49,24 +60,60 @@ public class TomlBuilder {
 
     // --- Builder API (Writing) ---
 
+    /**
+     * Adds a string value to the current scope.
+     *
+     * @param key         The key for the string.
+     * @param value       The string value.
+     * @param description An optional description for the key.
+     * @return The current TomlBuilder instance for chaining.
+     */
     public TomlBuilder addString(String key, String value, String description) {
         return addValue(key, value, TomlType.STRING, description);
     }
 
+    /**
+     * Adds an integer value to the current scope.
+     *
+     * @param key         The key for the integer.
+     * @param value       The integer value.
+     * @param description An optional description for the key.
+     * @return The current TomlBuilder instance for chaining.
+     */
     public TomlBuilder addInteger(String key, long value, String description) {
         return addValue(key, value, TomlType.INTEGER, description);
     }
 
+    /**
+     * Adds a double value to the current scope.
+     *
+     * @param key         The key for the double.
+     * @param value       The double value.
+     * @param description An optional description for the key.
+     * @return The current TomlBuilder instance for chaining.
+     */
     public TomlBuilder addDouble(String key, double value, String description) {
         return addValue(key, value, TomlType.DOUBLE, description);
     }
 
+    /**
+     * Adds a boolean value to the current scope.
+     *
+     * @param key         The key for the boolean.
+     * @param value       The boolean value.
+     * @param description An optional description for the key.
+     * @return The current TomlBuilder instance for chaining.
+     */
     public TomlBuilder addBoolean(String key, boolean value, String description) {
         return addValue(key, value, TomlType.BOOLEAN, description);
     }
 
     /**
      * Creates a nested table and returns a new builder scoped to that table.
+     *
+     * @param key         The key for the new table.
+     * @param description An optional description for the table.
+     * @return A new TomlBuilder instance scoped to the new table.
      */
     public TomlBuilder addTable(String key, String description) {
         TomlNode newNode = new TomlNode(key, TomlType.TABLE);
@@ -81,6 +128,15 @@ public class TomlBuilder {
         return new TomlBuilder(this.rootNode, newNode, newPrefix);
     }
 
+    /**
+     * Internal method to add a value to the current scope.
+     *
+     * @param key         The key for the value.
+     * @param value       The value to add.
+     * @param type        The type of the value.
+     * @param description An optional description for the value.
+     * @return The current TomlBuilder instance for chaining.
+     */
     private TomlBuilder addValue(String key, Object value, TomlType type, String description) {
         TomlNode node = new TomlNode(key, type);
         node.value = value;
@@ -91,18 +147,31 @@ public class TomlBuilder {
 
     // --- Output Logic (Serialization) ---
 
+    /**
+     * Builds the TOML content from the current builder state.
+     *
+     * @return The generated TOML string.
+     */
     public String build() {
         StringBuilder sb = new StringBuilder();
         renderNode(sb, rootNode, 0, false);
         return sb.toString().trim();
     }
 
+    /**
+     * Recursively renders the TOML nodes.
+     *
+     * @param sb      The StringBuilder to append to.
+     * @param node    The current node being rendered.
+     * @param indent  The current indentation level.
+     * @param isRoot  Whether the current node is the root node.
+     */
     private void renderNode(StringBuilder sb, TomlNode node, int indent, boolean isRoot) {
         String indentation = "  ".repeat(indent);
 
         for (TomlNode child : node.children.values()) {
             // 1. Handle Description as Comment
-            if (child.description != null && !child.description.isEmpty()) {
+            if (child.description != null && StringUtils.isValid(child.description)) {
                 sb.append(indentation).append("# ").append(child.description).append("\n");
             }
 
@@ -123,6 +192,13 @@ public class TomlBuilder {
         }
     }
 
+    /**
+     * Renders a single value to the StringBuilder.
+     *
+     * @param sb    The StringBuilder to append to.
+     * @param value The value to render.
+     * @param type  The type of the value.
+     */
     private void renderValue(StringBuilder sb, Object value, TomlType type) {
         if (type == TomlType.STRING) {
             String str = value.toString().replace("\"", "\\\"");
@@ -135,6 +211,12 @@ public class TomlBuilder {
 
     // --- IO Operations ---
 
+    /**
+     * Saves the current builder content to a file.
+     *
+     * @param filePath The path to the file where the TOML will be saved.
+     * @throws IOException If an error occurs while writing to the file.
+     */
     public void saveToFile(String filePath) throws IOException {
         Path path = Paths.get(filePath);
         Path parent = path.getParent();
@@ -151,6 +233,13 @@ public class TomlBuilder {
         System.out.println("[IO] File successfully saved to: " + path.toAbsolutePath());
     }
 
+    /**
+     * Loads a TOML file and returns a new TomlBuilder initialized with its content.
+     *
+     * @param filePath The path to the file to load.
+     * @return A new TomlBuilder containing the parsed content.
+     * @throws IOException If an error occurs while reading the file.
+     */
     public static TomlBuilder loadFromFile(String filePath) throws IOException {
         String content = new String(Files.readAllBytes(Paths.get(filePath)));
         return new TomlBuilder().parse(content);
@@ -158,6 +247,12 @@ public class TomlBuilder {
 
     // --- Parser Logic (Simplified) ---
 
+    /**
+     * Parses the provided TOML content.
+     *
+     * @param content The TOML content to parse.
+     * @return The current TomlBuilder instance for chaining.
+     */
     public TomlBuilder parse(String content) {
         String[] lines = content.split("\n");
         TomlNode currentTable = this.rootNode;
@@ -186,6 +281,12 @@ public class TomlBuilder {
         return this;
     }
 
+    /**
+     * Parses a raw string value into its corresponding type.
+     *
+     * @param val The raw string value.
+     * @return The parsed value.
+     */
     private Object parseRawValue(String val) {
         val = val.trim();
         if (val.startsWith("\"") && val.endsWith("\""))
@@ -231,4 +332,3 @@ public class TomlBuilder {
         System.out.println(loaded.build());
     }
 }
-

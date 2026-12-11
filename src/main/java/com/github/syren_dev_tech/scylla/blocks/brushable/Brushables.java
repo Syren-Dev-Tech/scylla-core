@@ -235,11 +235,11 @@ public final class Brushables {
 
             BlockDefinition<? extends Block> blockDefinition;
             if (this.falling) {
-                BlockDefinition<CustomFallingBrushableBlock> definition = BlockDefinition.of(() -> new CustomFallingBrushableBlock(resolvedTurnsInto.registry.get(), resolvedProperties, resolvedBrushSound, resolvedBrushCompletedSound));
-                blockDefinition = this.creativeTab == null ? this.register.blockRegistry.register(this.name, definition) : this.register.blockRegistry.register(this.name, definition, this.creativeTab);
+                BlockDefinition<CustomFallingBrushableBlock> definition = BlockDefinition.of(() -> new CustomFallingBrushableBlock(resolvedTurnsInto.registry().get(), resolvedProperties, resolvedBrushSound, resolvedBrushCompletedSound));
+                blockDefinition = this.creativeTab == null ? this.register.blockRegistry.registerBlock(this.name, definition) : this.register.blockRegistry.registerBlockWithItem(this.name, definition, this.creativeTab);
             } else {
-                BlockDefinition<CustomBrushableBlock> definition = BlockDefinition.of(() -> new CustomBrushableBlock(resolvedTurnsInto.registry.get(), resolvedBrushSound, resolvedBrushCompletedSound, resolvedProperties));
-                blockDefinition = this.creativeTab == null ? this.register.blockRegistry.register(this.name, definition) : this.register.blockRegistry.register(this.name, definition, this.creativeTab);
+                BlockDefinition<CustomBrushableBlock> definition = BlockDefinition.of(() -> new CustomBrushableBlock(resolvedTurnsInto.registry().get(), resolvedBrushSound, resolvedBrushCompletedSound, resolvedProperties));
+                blockDefinition = this.creativeTab == null ? this.register.blockRegistry.registerBlock(this.name, definition) : this.register.blockRegistry.registerBlockWithItem(this.name, definition, this.creativeTab);
             }
 
             ResourceLocation archaeologyLootId = new ResourcePath(this.register.modId, this.archaeologyLootTableName).get();

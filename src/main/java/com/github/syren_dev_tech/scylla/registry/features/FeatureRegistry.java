@@ -66,6 +66,6 @@ public class FeatureRegistry {
     // }
 
     // private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(BootstapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {
-    // context.register(key, new ConfiguredFeature<>(feature, configuration));
+    // context.registerBlock(key, new ConfiguredFeature<>(feature, configuration));
     // }
 }

@@ -11,13 +11,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 public class Gourds {
 
     public static final GourdDefinition create(ModRegister register, String name, Properties properties) {
-        var gourd = register.blockRegistry.register(name, BlockDefinition.of(() -> new Gourd(properties)));
+        var gourd = register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new Gourd(properties)));
 
         return new GourdDefinition(register, name, gourd);
     }
 
     public static final GourdDefinition create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        var gourd = register.blockRegistry.register(name, BlockDefinition.of(() -> new Gourd(properties)), creativeTab);
+        var gourd = register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new Gourd(properties)), creativeTab);
 
         return new GourdDefinition(register, name, gourd);
     }

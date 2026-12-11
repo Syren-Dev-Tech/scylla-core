@@ -1,5 +1,6 @@
 package com.github.syren_dev_tech.scylla.items.tools;
 
+import com.github.syren_dev_tech.scylla.items.factory.SimpleItemFactory;
 import com.github.syren_dev_tech.scylla.registry.ModRegister;
 import com.github.syren_dev_tech.scylla.registry.definitions.ItemDefinition;
 import net.minecraft.resources.ResourceKey;
@@ -20,16 +21,10 @@ public class FireStarters {
     }
 
     public static final ItemDefinition<FlintAndSteelItem> create(ModRegister register, String name, Properties properties) {
-        var fas = register.itemRegistry.register(name, () -> new FlintAndSteelItem(properties));
-        register.itemRegistry.tools.put(name, fas);
-
-        return fas;
+        return SimpleItemFactory.create(register, name, properties, FlintAndSteelItem::new, SimpleItemFactory.RegistryCategory.TOOLS);
     }
 
     public static final ItemDefinition<FlintAndSteelItem> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        var fas = register.itemRegistry.register(name, () -> new FlintAndSteelItem(properties), creativeTab);
-        register.itemRegistry.tools.put(name, fas);
-
-        return fas;
+        return SimpleItemFactory.create(register, name, properties, creativeTab, FlintAndSteelItem::new, SimpleItemFactory.RegistryCategory.TOOLS);
     }
 }

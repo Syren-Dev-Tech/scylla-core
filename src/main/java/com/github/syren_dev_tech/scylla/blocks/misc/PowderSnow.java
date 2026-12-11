@@ -19,11 +19,11 @@ public class PowderSnow {
     }
 
     public static BlockDefinition<PowderSnowBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PowderSnowBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new PowderSnowBlock(properties)));
     }
 
     public static BlockDefinition<PowderSnowBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PowderSnowBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new PowderSnowBlock(properties)), creativeTab);
     }
 
     private PowderSnow() {

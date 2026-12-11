@@ -19,11 +19,11 @@ public class Chains {
     }
 
     public static BlockDefinition<ChainBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChainBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ChainBlock(properties)));
     }
 
     public static BlockDefinition<ChainBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChainBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ChainBlock(properties)), creativeTab);
     }
 
     private Chains() {

@@ -4,7 +4,8 @@ import com.github.syren_dev_tech.hydra.cache.object.BakedHydraModel;
 import com.github.syren_dev_tech.hydra.renderer.HydraEntityRenderer;
 import com.github.syren_dev_tech.hydra.renderer.HydraRenderer;
 import com.github.syren_dev_tech.hydra.renderer.layer.HydraRenderLayer;
-import com.github.syren_dev_tech.scylla.mobs.CreatureBuilder;
+import com.github.syren_dev_tech.scylla.mobs.NbtMaskTintLayer;
+import com.github.syren_dev_tech.scylla.mobs.creatures.CreatureConfiguration;
 import com.github.syren_dev_tech.scylla.mobs.creatures.CreatureState;
 import com.github.syren_dev_tech.scylla.mobs.creatures.CustomCreature;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,12 +17,12 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CustomCreatureRenderer<T extends CustomCreature> extends HydraEntityRenderer<T> {
 
-    private final CreatureBuilder<T> builder;
+    private final CreatureConfiguration<T> configuration;
 
-    public CustomCreatureRenderer(CreatureBuilder<T> builder, EntityRendererProvider.Context context) {
-        super(context, new CustomCreatureModel<>(builder));
-        this.shadowRadius = builder.getShadowSize(); // Set shadow size
-        this.builder = builder;
+    public CustomCreatureRenderer(CreatureConfiguration<T> configuration, EntityRendererProvider.Context context) {
+        super(context, new CustomCreatureModel<>(configuration));
+        this.shadowRadius = configuration.shadowSize(); // Set shadow size
+        this.configuration = configuration;
 
         this.addRenderLayer(new MyColorLayer(this));
     }
@@ -29,8 +30,8 @@ public class CustomCreatureRenderer<T extends CustomCreature> extends HydraEntit
     @Override
     public ResourceLocation getTextureLocation(T pEntity) {
         CreatureState<T> state = getTypedState(pEntity);
-        TextureDefinition definition = this.builder.getTextureForState(state);
-        return definition.getTexture().get();
+        // Use default texture for now
+        return configuration.textures().getOrDefault("default", configuration.textures().values().stream().findFirst().orElse(null)).getTexture().get();
     }
 
     @SuppressWarnings("unchecked")
@@ -47,17 +48,8 @@ public class CustomCreatureRenderer<T extends CustomCreature> extends HydraEntit
         @Override
         public void render(PoseStack poseStack, T animatable, BakedHydraModel model, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
             CreatureState<T> state = getTypedState(animatable);
-            TextureDefinition definition = builder.getTextureForState(state);
-            if (definition.getMask() != null) {
-                ResourceLocation maskResource = definition.getMask().get();
-                var layerRenderType = RenderType.entityCutoutNoCull(maskResource);
-                var layerBuffer = bufferSource.getBuffer(layerRenderType);
-                int white = rgbaToArgb(CreatureBuilder.rgba(255, 255, 255, 255));
 
-                getRenderer().reRender(model, poseStack, bufferSource, animatable, layerRenderType, layerBuffer, partialTick, packedLight, packedOverlay, white);
-            }
-
-            for (var maskLayer : builder.getMaskLayers()) {
+            for (var maskLayer : configuration.maskLayers()) {
                 var mask = maskLayer.getMask().apply(state);
                 ResourceLocation maskResource = mask == null ? null : mask.get();
 
@@ -70,7 +62,7 @@ public class CustomCreatureRenderer<T extends CustomCreature> extends HydraEntit
                 }
             }
 
-            for (var tintLayer : builder.getNbtMaskTintLayers()) {
+            for (var tintLayer : configuration.nbtMaskTintLayers()) {
                 ResourceLocation maskResource = tintLayer.getMask().get();
                 if (maskResource == null) {
                     continue;
@@ -93,7 +85,7 @@ public class CustomCreatureRenderer<T extends CustomCreature> extends HydraEntit
             return (alpha << 24) | (red << 16) | (green << 8) | blue;
         }
 
-        private int resolveTintColor(T animatable, CreatureBuilder.NbtMaskTintLayer tintLayer) {
+        private int resolveTintColor(T animatable, NbtMaskTintLayer tintLayer) {
             return switch (tintLayer.getMode()) {
                 case RANGE -> CustomNbtTintUtil.tintFromRange(animatable.getCustomNbtInt(tintLayer.getFieldPath(), tintLayer.getMinValue()), tintLayer.getMinValue(), tintLayer.getMaxValue(), tintLayer.getMinColor(), tintLayer.getMaxColor());
                 case BOOLEAN -> CustomNbtTintUtil.tintFromBoolean(animatable.getCustomNbtBoolean(tintLayer.getFieldPath(), false), tintLayer.getMinColor(), tintLayer.getMaxColor());

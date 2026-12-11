@@ -34,11 +34,11 @@ public class BrushableSands {
     }
 
     public static BlockDefinition<CustomFallingBrushableBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> dustedBlock, SoundEvent dustingSound, SoundEvent dustingCompletedSound) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomFallingBrushableBlock(dustedBlock.registry.get(), properties, dustingSound, dustingCompletedSound)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CustomFallingBrushableBlock(dustedBlock.registry().get(), properties, dustingSound, dustingCompletedSound)));
     }
 
     public static BlockDefinition<CustomFallingBrushableBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> dustedBlock, SoundEvent dustingSound, SoundEvent dustingCompletedSound, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomFallingBrushableBlock(dustedBlock.registry.get(), properties, dustingSound, dustingCompletedSound)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CustomFallingBrushableBlock(dustedBlock.registry().get(), properties, dustingSound, dustingCompletedSound)), creativeTab);
     }
 
     private BrushableSands() {

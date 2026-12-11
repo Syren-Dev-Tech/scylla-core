@@ -21,11 +21,11 @@ public class Bushes {
     }
 
     public static BlockDefinition<SweetBerryBushBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SweetBerryBushBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new SweetBerryBushBlock(properties)));
     }
 
     public static BlockDefinition<SweetBerryBushBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SweetBerryBushBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new SweetBerryBushBlock(properties)), creativeTab);
     }
 
     private Bushes() {

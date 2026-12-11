@@ -45,11 +45,11 @@ public class TrapDoors {
     }
 
     public static BlockDefinition<TrapDoorBlock> create(ModRegister register, String name, Properties properties, BlockSetType blockSetType) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TrapDoorBlock(blockSetType, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TrapDoorBlock(blockSetType, properties)));
     }
 
     public static BlockDefinition<TrapDoorBlock> create(ModRegister register, String name, Properties properties, BlockSetType blockSetType, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TrapDoorBlock(blockSetType, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TrapDoorBlock(blockSetType, properties)), creativeTab);
     }
 
     private TrapDoors() {

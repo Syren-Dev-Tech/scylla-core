@@ -19,11 +19,11 @@ public class PoweredRails {
     }
 
     public static BlockDefinition<PoweredRailBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PoweredRailBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new PoweredRailBlock(properties)));
     }
 
     public static BlockDefinition<PoweredRailBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PoweredRailBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new PoweredRailBlock(properties)), creativeTab);
     }
 
     private PoweredRails() {

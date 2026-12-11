@@ -28,11 +28,11 @@ public class PillarBlocks {
     }
 
     public static BlockDefinition<RotatedPillarBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new RotatedPillarBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new RotatedPillarBlock(properties)));
     }
 
     public static BlockDefinition<RotatedPillarBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new RotatedPillarBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new RotatedPillarBlock(properties)), creativeTab);
     }
 
     private PillarBlocks() {

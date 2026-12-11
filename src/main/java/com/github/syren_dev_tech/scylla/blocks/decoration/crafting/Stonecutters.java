@@ -28,11 +28,11 @@ public class Stonecutters {
     }
 
     public static BlockDefinition<StonecutterBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new StonecutterBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new StonecutterBlock(properties)));
     }
 
     public static BlockDefinition<StonecutterBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new StonecutterBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new StonecutterBlock(properties)), creativeTab);
     }
 
     private Stonecutters() {

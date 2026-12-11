@@ -1,5 +1,6 @@
 package com.github.syren_dev_tech.scylla.items.tools;
 
+import com.github.syren_dev_tech.scylla.items.factory.SimpleItemFactory;
 import com.github.syren_dev_tech.scylla.registry.ModRegister;
 import com.github.syren_dev_tech.scylla.registry.definitions.ItemDefinition;
 import net.minecraft.resources.ResourceKey;
@@ -30,16 +31,10 @@ public class Buckets {
     }
 
     public static final ItemDefinition<BucketItem> create(ModRegister register, String name, Properties properties, Fluid fluid) {
-        var bucket = register.itemRegistry.register(name, () -> new BucketItem(fluid, properties));
-        register.itemRegistry.tools.put(name, bucket);
-
-        return bucket;
+        return SimpleItemFactory.create(register, name, properties, (props) -> new BucketItem(fluid, props), SimpleItemFactory.RegistryCategory.TOOLS);
     }
 
     public static final ItemDefinition<BucketItem> create(ModRegister register, String name, Properties properties, Fluid fluid, ResourceKey<CreativeModeTab> creativeTab) {
-        var bucket = register.itemRegistry.register(name, () -> new BucketItem(fluid, properties), creativeTab);
-        register.itemRegistry.tools.put(name, bucket);
-
-        return bucket;
+        return SimpleItemFactory.create(register, name, properties, creativeTab, (props) -> new BucketItem(fluid, props), SimpleItemFactory.RegistryCategory.TOOLS);
     }
 }

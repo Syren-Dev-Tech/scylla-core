@@ -42,8 +42,8 @@ public final class CreatureRegistrationExample {
             modRegister,
             ExampleWanderer::new
         )
-            .addAnimator("main", state -> AnimationDefinition.loop("idle"))
-            .withAiGoal(
+            .animation().addAnimator("main", state -> AnimationDefinition.loop("idle")).end()
+            .ai().withGoal(
                 AIGoalDefinition.<ExampleWanderer>define(entity -> new SitIdleGoal(entity))
                     .withAnimator("main", AIGoalDefinition.weightedPool(
                         AIGoalDefinition.w("idle", 6),
@@ -51,12 +51,12 @@ public final class CreatureRegistrationExample {
                         AIGoalDefinition.w("idle2", 1)
                     ))
                     .build()
-            )
-            .withAiGoal(
+            ).end()
+            .ai().withGoal(
                 AIGoalDefinition.<ExampleWanderer>define(entity -> new LookAtMobGoal(entity))
                     .withAnimator("main", "look", "look_alt")
                     .build()
-            );
+            ).end();
 
         CreatureRegistrar<ExampleWanderer> registrar = builder.register();
         registrar.register();

@@ -19,11 +19,11 @@ public class Mosses {
     }
 
     public static BlockDefinition<MossBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new MossBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new MossBlock(properties)));
     }
 
     public static BlockDefinition<MossBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new MossBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new MossBlock(properties)), creativeTab);
     }
 
     private Mosses() {

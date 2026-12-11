@@ -21,10 +21,10 @@ public class Haybales {
     }
 
     public static BlockDefinition<HayBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new HayBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new HayBlock(properties)));
     }
 
     public static BlockDefinition<HayBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new HayBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new HayBlock(properties)), creativeTab);
     }
 }

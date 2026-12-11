@@ -28,11 +28,11 @@ public class CartographyTables {
     }
 
     public static BlockDefinition<CartographyTableBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CartographyTableBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CartographyTableBlock(properties)));
     }
 
     public static BlockDefinition<CartographyTableBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CartographyTableBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CartographyTableBlock(properties)), creativeTab);
     }
 
     private CartographyTables() {

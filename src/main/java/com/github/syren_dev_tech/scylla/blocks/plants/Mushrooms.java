@@ -24,11 +24,11 @@ public class Mushrooms {
     // they're the same type.
 
     public static BlockDefinition<MushroomBlock> create(ModRegister register, String name, Properties properties, ResourceKey<ConfiguredFeature<?, ?>> feature) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new MushroomBlock(feature, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new MushroomBlock(feature, properties)));
     }
 
     public static BlockDefinition<MushroomBlock> create(ModRegister register, String name, Properties properties, ResourceKey<ConfiguredFeature<?, ?>> feature, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new MushroomBlock(feature, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new MushroomBlock(feature, properties)), creativeTab);
     }
 
     private Mushrooms() {

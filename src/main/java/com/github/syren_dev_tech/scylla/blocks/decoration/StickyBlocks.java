@@ -21,11 +21,11 @@ public class StickyBlocks {
         }
 
         public static BlockDefinition<SlimeBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new SlimeBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new SlimeBlock(properties)));
         }
 
         public static BlockDefinition<SlimeBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new SlimeBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new SlimeBlock(properties)), creativeTab);
         }
 
         private SlimeBlocks() {
@@ -44,11 +44,11 @@ public class StickyBlocks {
         }
 
         public static BlockDefinition<HoneyBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new HoneyBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new HoneyBlock(properties)));
         }
 
         public static BlockDefinition<HoneyBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new HoneyBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new HoneyBlock(properties)), creativeTab);
         }
 
         private HoneyBlocks() {

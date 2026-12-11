@@ -28,11 +28,11 @@ public class PressurePlates {
     }
 
     public static BlockDefinition<PressurePlateBlock> create(ModRegister register, String name, Properties properties, BlockSetType blockSetType) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PressurePlateBlock(blockSetType, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new PressurePlateBlock(blockSetType, properties)));
     }
 
     public static BlockDefinition<PressurePlateBlock> create(ModRegister register, String name, Properties properties, BlockSetType blockSetType, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new PressurePlateBlock(blockSetType, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new PressurePlateBlock(blockSetType, properties)), creativeTab);
     }
 
     private PressurePlates() {

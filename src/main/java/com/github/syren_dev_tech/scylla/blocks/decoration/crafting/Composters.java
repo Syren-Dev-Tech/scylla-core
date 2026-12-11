@@ -28,11 +28,11 @@ public class Composters {
     }
 
     public static BlockDefinition<ComposterBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ComposterBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ComposterBlock(properties)));
     }
 
     public static BlockDefinition<ComposterBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new ComposterBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ComposterBlock(properties)), creativeTab);
     }
 
     private Composters() {

@@ -53,11 +53,11 @@ public class FenceGates {
     }
 
     public static BlockDefinition<FenceGateBlock> create(ModRegister register, String name, Properties properties, WoodType woodType) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new FenceGateBlock(woodType, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new FenceGateBlock(woodType, properties)));
     }
 
     public static BlockDefinition<FenceGateBlock> create(ModRegister register, String name, Properties properties, WoodType woodType, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new FenceGateBlock(woodType, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new FenceGateBlock(woodType, properties)), creativeTab);
     }
 
     private FenceGates() {

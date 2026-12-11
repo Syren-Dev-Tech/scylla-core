@@ -24,11 +24,11 @@ public class CaveVines {
         }
 
         public static BlockDefinition<CaveVinesPlantBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CaveVinesPlantBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CaveVinesPlantBlock(properties)));
         }
 
         public static BlockDefinition<CaveVinesPlantBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CaveVinesPlantBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CaveVinesPlantBlock(properties)), creativeTab);
         }
 
         private CaveVineBodies() {
@@ -47,11 +47,11 @@ public class CaveVines {
         }
 
         public static BlockDefinition<CaveVinesBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CaveVinesBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CaveVinesBlock(properties)));
         }
 
         public static BlockDefinition<CaveVinesBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CaveVinesBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CaveVinesBlock(properties)), creativeTab);
         }
 
         private CaveVineTips() {

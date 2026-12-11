@@ -1,20 +1,20 @@
 package com.github.syren_dev_tech.scylla.mobs.creatures;
 
-import com.github.syren_dev_tech.scylla.mobs.CreatureBuilder;
+import com.github.syren_dev_tech.scylla.utils.StringUtils;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class CreatureState<T extends CustomCreature> {
 
-    private final CreatureBuilder<T> builder;
+    private final CreatureConfiguration<T> configuration;
     private final Map<String, AnimationDefinition> forcedAnimations = new HashMap<>();
     private final Map<String, Animator<T>> instanceAnimators = new LinkedHashMap<>();
     private final Map<String, Object> forcedAnimationOwners = new HashMap<>();
     private int ticksEllapsed = 0;
 
-    public CreatureState(CreatureBuilder<T> builder) {
-        this.builder = builder;
+    public CreatureState(CreatureConfiguration<T> configuration) {
+        this.configuration = configuration;
     }
 
     public int getEllapsedTicks() {
@@ -39,7 +39,7 @@ public class CreatureState<T extends CustomCreature> {
 
     public String getCurrentAnimation() {
         for (String animation : this.getCurrentAnimations()) {
-            if (animation != null && !animation.isEmpty()) {
+            if (StringUtils.isValid(animation)) {
                 return animation;
             }
         }
@@ -57,7 +57,7 @@ public class CreatureState<T extends CustomCreature> {
     }
 
     public boolean isCurrentAnimation(String animatorName, String animationName) {
-        if (animationName == null || animationName.isEmpty()) {
+        if (!StringUtils.isValid(animationName)) {
             return false;
         }
 
@@ -66,7 +66,7 @@ public class CreatureState<T extends CustomCreature> {
 
     public boolean isCurrentAnimation(String animatorName, String... animationNames) {
         String current = this.getCurrentAnimation(animatorName);
-        if (current.isEmpty() || animationNames == null || animationNames.length == 0) {
+        if (!StringUtils.isValid(current) || animationNames == null || animationNames.length == 0) {
             return false;
         }
 
@@ -79,8 +79,8 @@ public class CreatureState<T extends CustomCreature> {
         return false;
     }
 
-    public CreatureBuilder<T> getBuilder() {
-        return builder;
+    public CreatureConfiguration<T> getConfiguration() {
+        return configuration;
     }
 
     public void setForcedAnimation(String animatorName, String animation, boolean loop) {
@@ -88,7 +88,7 @@ public class CreatureState<T extends CustomCreature> {
     }
 
     public boolean setForcedAnimation(String animatorName, String animation, boolean loop, Object owner) {
-        if (animatorName == null || animatorName.isEmpty())
+        if (!StringUtils.isValid(animatorName))
             return false;
 
         Object currentOwner = this.forcedAnimationOwners.get(animatorName);
@@ -96,7 +96,7 @@ public class CreatureState<T extends CustomCreature> {
             return false;
         }
 
-        if (animation == null || animation.isEmpty()) {
+        if (!StringUtils.isValid(animation)) {
             this.clearForcedAnimation(animatorName, owner);
             return true;
         }
@@ -123,7 +123,7 @@ public class CreatureState<T extends CustomCreature> {
     }
 
     public boolean clearForcedAnimation(String animatorName, Object owner) {
-        if (animatorName == null || animatorName.isEmpty()) {
+        if (!StringUtils.isValid(animatorName)) {
             return false;
         }
 
@@ -154,7 +154,7 @@ public class CreatureState<T extends CustomCreature> {
     }
 
     public void claimForcedAnimationOwner(String animatorName, Object owner) {
-        if (animatorName == null || animatorName.isEmpty() || owner == null) {
+        if (!StringUtils.isValid(animatorName) || owner == null) {
             return;
         }
 
@@ -163,7 +163,7 @@ public class CreatureState<T extends CustomCreature> {
     }
 
     public void setAnimator(String name, Animator<T> animator) {
-        if (name == null || name.isEmpty() || animator == null)
+        if (!StringUtils.isValid(name) || animator == null)
             return;
         this.instanceAnimators.put(name, animator);
     }

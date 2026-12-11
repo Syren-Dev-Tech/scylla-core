@@ -23,11 +23,11 @@ public class ChorusPlants {
         }
 
         public static BlockDefinition<ChorusPlantBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChorusPlantBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ChorusPlantBlock(properties)));
         }
 
         public static BlockDefinition<ChorusPlantBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChorusPlantBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ChorusPlantBlock(properties)), creativeTab);
         }
 
         private ChorusStalks() {
@@ -62,11 +62,11 @@ public class ChorusPlants {
         }
 
         public static BlockDefinition<ChorusFlowerBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<ChorusPlantBlock> plantBlock) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChorusFlowerBlock(plantBlock.registry.get(), properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new ChorusFlowerBlock(plantBlock.registry().get(), properties)));
         }
 
         public static BlockDefinition<ChorusFlowerBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<ChorusPlantBlock> plantBlock, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new ChorusFlowerBlock(plantBlock.registry.get(), properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new ChorusFlowerBlock(plantBlock.registry().get(), properties)), creativeTab);
         }
 
         private ChorusFlowers() {

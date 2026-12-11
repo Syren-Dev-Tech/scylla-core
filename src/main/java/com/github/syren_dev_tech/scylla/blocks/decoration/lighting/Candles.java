@@ -23,11 +23,11 @@ public class Candles {
         }
 
         public static BlockDefinition<CandleCakeBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<CandleBlock> standingCandle) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CandleCakeBlock(standingCandle.registry.get(), properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CandleCakeBlock(standingCandle.registry().get(), properties)));
         }
 
         public static BlockDefinition<CandleCakeBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<CandleBlock> standingCandle, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CandleCakeBlock(standingCandle.registry.get(), properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CandleCakeBlock(standingCandle.registry().get(), properties)), creativeTab);
         }
 
         private CakeCandles() {
@@ -46,11 +46,11 @@ public class Candles {
         }
 
         public static BlockDefinition<CandleBlock> create(ModRegister register, String name, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CandleBlock(properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CandleBlock(properties)));
         }
 
         public static BlockDefinition<CandleBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new CandleBlock(properties)), creativeTab);
+            return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CandleBlock(properties)), creativeTab);
         }
 
         private PlainCandles() {

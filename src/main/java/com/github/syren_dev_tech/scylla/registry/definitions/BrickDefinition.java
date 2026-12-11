@@ -30,7 +30,7 @@ public class BrickDefinition {
         BlockSetType.register(blockSetType);
 
         var brickProperties = Properties.ofFullCopy(Blocks.BRICKS);
-        this.block = ModBlocks.create(register, name, brickProperties, creativeTab);
+        this.block = ModBlocks.create(register.blockRegistry, name, brickProperties, creativeTab);
         this.stairs = Stairs.create(register, name + "_stairs", brickProperties, block, creativeTab);
         this.slab = Slabs.create(register, name + "_slab", brickProperties, creativeTab);
         this.wall = WallBlocks.create(register, name + "_wall", brickProperties, creativeTab);
@@ -42,7 +42,7 @@ public class BrickDefinition {
         BlockSetType blockSetType = new BlockSetType(name);
         BlockSetType.register(blockSetType);
 
-        this.block = ModBlocks.create(register, name, properties, creativeTab);
+        this.block = ModBlocks.create(register.blockRegistry, name, properties, creativeTab);
         this.stairs = Stairs.create(register, name + "_stairs", properties, block, creativeTab);
         this.slab = Slabs.create(register, name + "_slab", properties, creativeTab);
         this.wall = WallBlocks.create(register, name + "_wall", properties, creativeTab);

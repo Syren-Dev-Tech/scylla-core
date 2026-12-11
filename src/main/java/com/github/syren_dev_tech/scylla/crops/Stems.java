@@ -23,11 +23,11 @@ public class Stems {
         private AttachedStems() {}
 
         public static BlockDefinition<AttachedStemBlock> create(ModRegister register, String name, ResourceKey<Block> stem, ResourceKey<Block> fruit, ResourceKey<Item> seed) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new AttachedStemBlock(stem, fruit, seed, Properties.ofFullCopy(Blocks.PUMPKIN_STEM))));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new AttachedStemBlock(stem, fruit, seed, Properties.ofFullCopy(Blocks.PUMPKIN_STEM))));
         }
 
         public static BlockDefinition<AttachedStemBlock> create(ModRegister register, String name, ResourceKey<Block> stem, ResourceKey<Block> fruit, ResourceKey<Item> seed, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new AttachedStemBlock(stem, fruit, seed, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new AttachedStemBlock(stem, fruit, seed, properties)));
         }
     }
 
@@ -36,11 +36,11 @@ public class Stems {
         private GrowingStems() {}
 
         public static BlockDefinition<StemBlock> create(ModRegister register, String name, ResourceKey<Block> fruit, ResourceKey<Block> attachedStem, ResourceKey<Item> seed) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new StemBlock(fruit, attachedStem, seed, Properties.ofFullCopy(Blocks.PUMPKIN_STEM))));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new StemBlock(fruit, attachedStem, seed, Properties.ofFullCopy(Blocks.PUMPKIN_STEM))));
         }
 
         public static BlockDefinition<StemBlock> create(ModRegister register, String name, ResourceKey<Block> fruit, ResourceKey<Block> attachedStem, ResourceKey<Item> seed, Properties properties) {
-            return register.blockRegistry.register(name, BlockDefinition.of(() -> new StemBlock(fruit, attachedStem, seed, properties)));
+            return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new StemBlock(fruit, attachedStem, seed, properties)));
         }
     }
 

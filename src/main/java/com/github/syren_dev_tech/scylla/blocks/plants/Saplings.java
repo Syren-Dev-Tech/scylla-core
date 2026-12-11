@@ -20,11 +20,11 @@ public class Saplings {
     }
 
     public static BlockDefinition<SaplingBlock> create(ModRegister register, String name, Properties properties, TreeGrower treeGrower) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SaplingBlock(treeGrower, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new SaplingBlock(treeGrower, properties)));
     }
 
     public static BlockDefinition<SaplingBlock> create(ModRegister register, String name, Properties properties, TreeGrower treeGrower, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new SaplingBlock(treeGrower, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new SaplingBlock(treeGrower, properties)), creativeTab);
     }
 
     private Saplings() {

@@ -19,11 +19,11 @@ public class TallFoliage {
     }
 
     public static BlockDefinition<TallGrassBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TallGrassBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TallGrassBlock(properties)));
     }
 
     public static BlockDefinition<TallGrassBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new TallGrassBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TallGrassBlock(properties)), creativeTab);
     }
 
     private TallFoliage() {

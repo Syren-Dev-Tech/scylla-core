@@ -27,19 +27,19 @@ public class Ice {
     }
 
     public static BlockDefinition<CustomIce> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomIce(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CustomIce(properties)));
     }
 
     public static BlockDefinition<CustomIce> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomIce(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CustomIce(properties)), creativeTab);
     }
 
     public static BlockDefinition<CustomIce> create(ModRegister register, String name, Properties properties, Block meltedBlock) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomIce(properties, meltedBlock)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CustomIce(properties, meltedBlock)));
     }
 
     public static BlockDefinition<CustomIce> create(ModRegister register, String name, Properties properties, Block meltedBlock, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomIce(properties, meltedBlock)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CustomIce(properties, meltedBlock)), creativeTab);
     }
 
     private Ice() {

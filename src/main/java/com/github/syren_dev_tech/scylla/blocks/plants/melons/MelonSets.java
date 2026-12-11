@@ -12,7 +12,7 @@ public class MelonSets {
         var melonDefinition = Melons.create(register, name);
 
         var stems = Stems.create(register, name, melonDefinition.resourceKey, seeds);
-        melonDefinition.melon.registry.get().setStem(stems.stem.registry.get());
+        melonDefinition.melon.registry().get().setStem(stems.stem.registry().get());
 
         return new MelonSetDefinition(melonDefinition, stems);
     }

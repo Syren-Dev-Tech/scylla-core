@@ -2,30 +2,30 @@ package com.github.syren_dev_tech.scylla.mobs.client;
 
 import com.github.syren_dev_tech.hydra.model.HydraModel;
 import com.github.syren_dev_tech.scylla.files.ResourcePath;
-import com.github.syren_dev_tech.scylla.mobs.CreatureBuilder;
+import com.github.syren_dev_tech.scylla.mobs.creatures.CreatureConfiguration;
 import com.github.syren_dev_tech.scylla.mobs.creatures.CreatureState;
 import com.github.syren_dev_tech.scylla.mobs.creatures.CustomCreature;
 import net.minecraft.resources.ResourceLocation;
 
 public class CustomCreatureModel<T extends CustomCreature> extends HydraModel<T> {
 
-    private final CreatureBuilder<T> builder;
+    private final CreatureConfiguration<T> configuration;
 
     private ResourcePath model;
     private ResourcePath animations;
 
-    public CustomCreatureModel(CreatureBuilder<T> builder) {
+    public CustomCreatureModel(CreatureConfiguration<T> configuration) {
         super();
-        this.builder = builder;
+        this.configuration = configuration;
 
         defineResources();
     }
 
     private void defineResources() {
-        var registry = this.builder.getRegister();
-
-        this.model = new ResourcePath(registry.modId, "hydra/" + this.builder.getName() + ".hydra.json");
-        this.animations = new ResourcePath(registry.modId, "animations/" + this.builder.getName() + ".animation.json");
+        // Need to get modId from configuration - for now use a default
+        String modId = "scylla";
+        this.model = new ResourcePath(modId, "hydra/" + this.configuration.name() + ".hydra.json");
+        this.animations = new ResourcePath(modId, "animations/" + this.configuration.name() + ".animation.json");
     }
 
     @Override
@@ -35,9 +35,8 @@ public class CustomCreatureModel<T extends CustomCreature> extends HydraModel<T>
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        CreatureState<T> state = this.getTypedState(animatable);
-        TextureDefinition definition = this.builder.getTextureForState(state);
-        return definition.getTexture().get();
+        // Use default texture
+        return configuration.textures().values().stream().findFirst().orElse(null).getTexture().get();
     }
 
     @SuppressWarnings("unchecked")

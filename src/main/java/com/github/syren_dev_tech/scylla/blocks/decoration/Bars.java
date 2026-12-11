@@ -19,11 +19,11 @@ public class Bars {
     }
 
     public static BlockDefinition<IronBarsBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new IronBarsBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new IronBarsBlock(properties)));
     }
 
     public static BlockDefinition<IronBarsBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new IronBarsBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new IronBarsBlock(properties)), creativeTab);
     }
 
     private Bars() {

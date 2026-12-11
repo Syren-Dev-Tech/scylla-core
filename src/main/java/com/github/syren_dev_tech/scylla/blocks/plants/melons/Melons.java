@@ -20,13 +20,13 @@ public class Melons {
     }
 
     public static final MelonDefinition create(ModRegister register, String name, Properties properties) {
-        var def = register.blockRegistry.register(name, BlockDefinition.of(() -> new Melon(properties)));
+        var def = register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new Melon(properties)));
 
         return new MelonDefinition(register, name, def);
     }
 
     public static final MelonDefinition create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        var def = register.blockRegistry.register(name, BlockDefinition.of(() -> new Melon(properties)), creativeTab);
+        var def = register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new Melon(properties)), creativeTab);
 
         return new MelonDefinition(register, name, def);
     }

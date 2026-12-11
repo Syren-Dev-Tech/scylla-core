@@ -19,11 +19,11 @@ public class Lichen {
     }
 
     public static BlockDefinition<GlowLichenBlock> create(ModRegister register, String name, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new GlowLichenBlock(properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new GlowLichenBlock(properties)));
     }
 
     public static BlockDefinition<GlowLichenBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new GlowLichenBlock(properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new GlowLichenBlock(properties)), creativeTab);
     }
 
     private Lichen() {

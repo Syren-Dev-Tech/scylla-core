@@ -28,6 +28,10 @@ public class MobRegistry {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.25);
     }
 
+    public <T extends CustomCreature> CreatureBuilder<T> create(String name, com.github.syren_dev_tech.scylla.mobs.CreatureFactory<T> factory) {
+        return new com.github.syren_dev_tech.scylla.mobs.CreatureBuilder<>(name, this, factory);
+    }
+
     public final <T extends CustomCreature> Supplier<EntityType<T>> register(CreatureBuilder<T> builder) {
         if (ScyllaCommon.LOGGER.isInfoEnabled())
             ScyllaCommon.LOGGER.info("Registering entity: {}", builder.getName());
@@ -59,5 +63,9 @@ public class MobRegistry {
     public MobRegistry(ModRegister registry, IMobRegistrar<EntityType<? extends LivingEntity>> registrar) {
         this.registry = registry;
         this.registrar = registrar;
+    }
+
+    public String getModId() {
+        return this.registry.modId;
     }
 }

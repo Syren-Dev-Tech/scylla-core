@@ -48,7 +48,7 @@ public class EggData<T extends Mob> {
     }
 
     public boolean isNestingBlock(Block block) {
-        return this.nestingBlocks.stream().anyMatch(blockDef -> blockDef.registry.get().equals(block));
+        return this.nestingBlocks.stream().anyMatch(blockDef -> blockDef.registry().get().equals(block));
     }
 
     public TagKey<Block> getBoost() {

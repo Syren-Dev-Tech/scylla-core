@@ -33,11 +33,11 @@ public class BrushableStones {
     }
 
     public static BlockDefinition<CustomBrushableBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> dustedBlock, SoundEvent dustingSound, SoundEvent dustingCompletedSound) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomBrushableBlock(dustedBlock.registry.get(), dustingSound, dustingCompletedSound, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new CustomBrushableBlock(dustedBlock.registry().get(), dustingSound, dustingCompletedSound, properties)));
     }
 
     public static BlockDefinition<CustomBrushableBlock> create(ModRegister register, String name, Properties properties, BlockDefinition<Block> dustedBlock, SoundEvent dustingSound, SoundEvent dustingCompletedSound, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new CustomBrushableBlock(dustedBlock.registry.get(), dustingSound, dustingCompletedSound, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new CustomBrushableBlock(dustedBlock.registry().get(), dustingSound, dustingCompletedSound, properties)), creativeTab);
     }
 
     private BrushableStones() {

@@ -22,11 +22,11 @@ public class CrystalBudBlocks {
     }
 
     public static final <T extends AmethystClusterBlock> BlockDefinition<BuddingCrystal<T>> create(ModRegister register, String name, Properties properties, BuddingCrystalProperties<T> crystalBudBlockProperties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BuddingCrystal<>(properties, crystalBudBlockProperties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new BuddingCrystal<>(properties, crystalBudBlockProperties)));
     }
 
     public static final <T extends Block> BlockDefinition<BuddingCrystal<T>> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab, BuddingCrystalProperties<T> crystalBudBlockProperties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new BuddingCrystal<>(properties, crystalBudBlockProperties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new BuddingCrystal<>(properties, crystalBudBlockProperties)), creativeTab);
     }
 
     private CrystalBudBlocks() {

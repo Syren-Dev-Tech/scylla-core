@@ -11,19 +11,19 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 public class InfestedPillarBlocks {
 
     public static BlockDefinition<InfestedRotatedPillarBlock> create(ModRegister register, String name, BlockDefinition<Block> hostBlock) {
-        return create(register, name, hostBlock, Properties.ofFullCopy(hostBlock.registry.get()));
+        return create(register, name, hostBlock, Properties.ofFullCopy(hostBlock.registry().get()));
     }
 
     public static BlockDefinition<InfestedRotatedPillarBlock> create(ModRegister register, String name, BlockDefinition<Block> hostBlock, ResourceKey<CreativeModeTab> creativeTab) {
-        return create(register, name, hostBlock, Properties.ofFullCopy(hostBlock.registry.get()), creativeTab);
+        return create(register, name, hostBlock, Properties.ofFullCopy(hostBlock.registry().get()), creativeTab);
     }
 
     public static BlockDefinition<InfestedRotatedPillarBlock> create(ModRegister register, String name, BlockDefinition<Block> hostBlock, Properties properties) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new InfestedRotatedPillarBlock(hostBlock.registry.get(), properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new InfestedRotatedPillarBlock(hostBlock.registry().get(), properties)));
     }
 
     public static BlockDefinition<InfestedRotatedPillarBlock> create(ModRegister register, String name, BlockDefinition<Block> hostBlock, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new InfestedRotatedPillarBlock(hostBlock.registry.get(), properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new InfestedRotatedPillarBlock(hostBlock.registry().get(), properties)), creativeTab);
     }
 
     private InfestedPillarBlocks() {

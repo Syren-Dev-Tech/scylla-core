@@ -28,12 +28,12 @@ public final class Portals {
 
     public static BlockDefinition<VerticalPortal> createVertical(ModRegister register, String name, PortalTransit transit, Properties properties) {
         validate(register, name, transit, properties);
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new VerticalPortal(transit, properties)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new VerticalPortal(transit, properties)));
     }
 
     public static BlockDefinition<VerticalPortal> createVertical(ModRegister register, String name, PortalTransit transit, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
         validate(register, name, transit, properties);
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new VerticalPortal(transit, properties)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new VerticalPortal(transit, properties)), creativeTab);
     }
 
     public static BlockDefinition<HorizontalPortal> createHorizontal(ModRegister register, String name, ResourceKey<Level> destinationDimension) {
@@ -46,12 +46,12 @@ public final class Portals {
 
     public static BlockDefinition<HorizontalPortal> createHorizontal(ModRegister register, String name, PortalTransit transit, Properties properties) {
         validate(register, name, transit, properties);
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new HorizontalPortal(properties, transit)));
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new HorizontalPortal(properties, transit)));
     }
 
     public static BlockDefinition<HorizontalPortal> createHorizontal(ModRegister register, String name, PortalTransit transit, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
         validate(register, name, transit, properties);
-        return register.blockRegistry.register(name, BlockDefinition.of(() -> new HorizontalPortal(properties, transit)), creativeTab);
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new HorizontalPortal(properties, transit)), creativeTab);
     }
 
     private static void validate(ModRegister register, String name, PortalTransit transit, Properties properties) {

@@ -1,0 +1,25 @@
+package tech.syren_dev.lib.scylla.blocks.fluids;
+
+import tech.syren_dev.lib.scylla.registry.ModRegister;
+import tech.syren_dev.lib.scylla.registry.definitions.BlockDefinition;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import net.minecraft.world.level.material.FlowingFluid;
+
+// Need some way to define liquid states for flowing fluids.
+
+public class Liquid {
+
+    public static BlockDefinition<LiquidBlock> create(ModRegister register, String name, FlowingFluid flowingFluid) {
+        return create(register, name, Properties.ofFullCopy(Blocks.WATER), flowingFluid);
+    }
+
+    public static BlockDefinition<LiquidBlock> create(ModRegister register, String name, Properties properties, FlowingFluid flowingFluid) {
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new LiquidBlock(flowingFluid, properties)));
+    }
+
+    private Liquid() {
+        // Prevent instantiation
+    }
+}

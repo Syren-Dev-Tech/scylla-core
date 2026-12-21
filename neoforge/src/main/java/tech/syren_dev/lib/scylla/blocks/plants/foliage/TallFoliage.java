@@ -1,0 +1,32 @@
+package tech.syren_dev.lib.scylla.blocks.plants.foliage;
+
+import tech.syren_dev.lib.scylla.registry.ModRegister;
+import tech.syren_dev.lib.scylla.registry.definitions.BlockDefinition;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TallGrassBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+
+public class TallFoliage {
+
+    public static BlockDefinition<TallGrassBlock> create(ModRegister register, String name) {
+        return create(register, name, Properties.ofFullCopy(Blocks.TALL_GRASS));
+    }
+
+    public static BlockDefinition<TallGrassBlock> create(ModRegister register, String name, ResourceKey<CreativeModeTab> creativeTab) {
+        return create(register, name, Properties.ofFullCopy(Blocks.TALL_GRASS), creativeTab);
+    }
+
+    public static BlockDefinition<TallGrassBlock> create(ModRegister register, String name, Properties properties) {
+        return register.blockRegistry.registerBlock(name, BlockDefinition.of(() -> new TallGrassBlock(properties)));
+    }
+
+    public static BlockDefinition<TallGrassBlock> create(ModRegister register, String name, Properties properties, ResourceKey<CreativeModeTab> creativeTab) {
+        return register.blockRegistry.registerBlockWithItem(name, BlockDefinition.of(() -> new TallGrassBlock(properties)), creativeTab);
+    }
+
+    private TallFoliage() {
+        // Prevent instantiation
+    }
+}

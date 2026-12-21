@@ -39,6 +39,58 @@ tasks:
     cmds:
       - gradle dependencies --refresh-dependencies
 
+  test:
+    desc: Run all tests
+    cmds:
+      - gradle test
+
+  test:xsd:
+    desc: Run XSD test suite (XmlElementTypes, XmlLayoutAttributes, XmlDimensionPlaceholder)
+    cmds:
+      - gradle test --info 2>&1 | grep -E 'XmlElement|XmlLayout|XmlDimension|passed|failed|BUILD'
+      - |+
+        echo "\nTest Results Summary:"
+        if [ -f build/test-results/test/TEST-com.github.syren_dev_tech.slml.builder.xml.XmlElementTypesTest.xml ]; then
+          echo "✓ XmlElementTypesTest: $(grep 'tests=\"' build/test-results/test/TEST-com.github.syren_dev_tech.slml.builder.xml.XmlElementTypesTest.xml | sed 's/.*tests="\([^"]*\)".*/\1/' | head -1) tests"
+        fi
+        if [ -f build/test-results/test/TEST-com.github.syren_dev_tech.slml.builder.xml.XmlLayoutAttributesTest.xml ]; then
+          echo "✓ XmlLayoutAttributesTest: $(grep 'tests=\"' build/test-results/test/TEST-com.github.syren_dev_tech.slml.builder.xml.XmlLayoutAttributesTest.xml | sed 's/.*tests="\([^"]*\)".*/\1/' | head -1) tests"
+        fi
+        if [ -f build/test-results/test/TEST-com.github.syren_dev_tech.slml.builder.xml.XmlDimensionPlaceholderTest.xml ]; then
+          echo "✓ XmlDimensionPlaceholderTest: $(grep 'tests=\"' build/test-results/test/TEST-com.github.syren_dev_tech.slml.builder.xml.XmlDimensionPlaceholderTest.xml | sed 's/.*tests="\([^"]*\)".*/\1/' | head -1) tests"
+        fi
+
+  test:verbose:
+    desc: Run all tests with verbose output
+    cmds:
+      - gradle test --info
+
+  test:report:
+    desc: Run tests and generate HTML report (see build/reports/tests/test/index.html)
+    cmds:
+      - gradle test --info
+      - |+
+        echo "\nTest Report generated at: build/reports/tests/test/index.html"
+        if command -v open &> /dev/null; then
+          open build/reports/tests/test/index.html
+        elif command -v xdg-open &> /dev/null; then
+          xdg-open build/reports/tests/test/index.html
+        else
+          echo "Open the report manually in your browser"
+        fi
+
+  test:watch:
+    desc: Run tests in watch mode (re-runs on file changes)
+    cmds:
+      - |+
+        while true; do
+          clear
+          echo "Running tests..."
+          gradle test --info 2>&1 | tail -20
+          echo "\nWatching for changes (Ctrl+C to stop)..."
+          sleep 5
+        done
+
   bump-version:
     desc: Bump the mod_version in gradle.properties (patch, minor, or major)
     vars:
@@ -100,31 +152,68 @@ tasks:
         git push "{{.REMOTE}}" "{{.TAG}}"; \
         echo "Pushed git tag: {{.TAG}} to {{.REMOTE}}"
 
-  publish-remote:
+  build:
+    desc: Build artifacts for a loader and copy jars to dist/
     vars:
       LOADER: neoforge
     cmds:
       - gradle --no-daemon clean build -P{{.LOADER}}=true
       - mkdir -p ./dist/{{.LOADER}}
       - cp build/libs/*.jar ./dist/{{.LOADER}}/
-      - gradle --no-daemon publish -P{{.LOADER}}=true
-      - gradle --no-daemon publishToMavenLocal
 
-  publish-local:
+  publish:local:
+    desc: Build and publish artifacts to local Maven (~/.m2)
     vars:
       LOADER: neoforge
     cmds:
+      - task: build
+      - gradle --no-daemon publishToMavenLocal -P{{.LOADER}}=true
+
+  publish:github:
+    desc: Build and publish artifacts to GitHub Packages
+    dotenv: ['.env']
+    vars:
+      LOADER: neoforge
+    preconditions:
+      - sh: '[ -n "$GITHUB_ACTOR" ] || [ -n "$ORG_GRADLE_PROJECT_gprUser" ]'
+        msg: 'Set GITHUB_ACTOR or ORG_GRADLE_PROJECT_gprUser'
+      - sh: '[ -n "$GITHUB_TOKEN" ] || [ -n "$ORG_GRADLE_PROJECT_gprKey" ]'
+        msg: 'Set GITHUB_TOKEN or ORG_GRADLE_PROJECT_gprKey'
+    cmds:
+      - task: build
+      - gradle --no-daemon publish -P{{.LOADER}}=true
+
+  publish:beta:
+    desc: Publish a beta version locally to Maven (increments beta counter each time)
+    vars:
+      LOADER: neoforge
+      MOD_VERSION:
+        sh: grep -E '^[[:space:]]*mod_version[[:space:]]*=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]'
+      BETA_VERSION:
+        sh: grep -E '^[[:space:]]*beta_version[[:space:]]*=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]'
+    cmds:
       - |
-        gradle --no-daemon clean build -P{{.LOADER}}=true
-        mkdir -p ./dist/{{.LOADER}}
-        cp build/libs/*.jar ./dist/{{.LOADER}}/
-        gradle --no-daemon publishToMavenLocal
+        set -euo pipefail; \
+        current_beta=$(grep -E '^[[:space:]]*beta_version[[:space:]]*=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]'); \
+        next_beta=$((current_beta + 1)); \
+        base_version=$(grep -E '^[[:space:]]*mod_version[[:space:]]*=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]'); \
+        beta_full_version="${base_version}-beta.${next_beta}"; \
+        echo "Publishing beta version: $beta_full_version"; \
+        sed -i.bak "s/^mod_version=.*/mod_version=$beta_full_version/" gradle.properties && rm -f gradle.properties.bak; \
+        sed -i.bak "s/^beta_version=.*/beta_version=$next_beta/" gradle.properties && rm -f gradle.properties.bak; \
+        gradle --no-daemon clean build -P{{.LOADER}}=true; \
+        mkdir -p ./dist/{{.LOADER}}; \
+        cp build/libs/*.jar ./dist/{{.LOADER}}/; \
+        gradle --no-daemon publishToMavenLocal; \
+        echo "✓ Beta version $beta_full_version published to local Maven repository"; \
+        sed -i.bak "s/^mod_version=.*/mod_version=$base_version/" gradle.properties && rm -f gradle.properties.bak; \
+        echo "✓ Restored mod_version to $base_version in gradle.properties"
 
   update-dep:
     desc: Finds the latest local Maven version of a package and updates gradle.properties
     vars:
       GRADLE_PROPS_FILE: 'gradle.properties'
-      GROUP_ID: 'com/github/syren_dev_tech'
+      GROUP_ID: 'tech/syren-dev/lib'
     cmds:
       - |
         # Convert group ID dots to slashes for the directory path

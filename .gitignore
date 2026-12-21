@@ -21,10 +21,12 @@ build
 eclipse
 run
 .vscode
-*.log
-local-docs
 
 # Files from Forge MDK
 forge*changelog.txt
 
 dist
+latest
+logs
+local-logs
+.env

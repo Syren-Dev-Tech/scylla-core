@@ -127,6 +127,24 @@ def withNeoForge() {
     // Exclude files marked as "fabric only"
     sourceSets.main.java.exclude '**/*_Fabric.java'
 
+    repositories {
+        maven {
+            url = uri("https://maven.pkg.github.com/syren-dev-tech/slml")
+            credentials {
+                username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
+                password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+        mavenLocal()
+        mavenCentral()
+    }
+
+    configurations {
+        shade
+        implementation.extendsFrom(shade)
+        testImplementation.extendsFrom compileClasspath
+    }
+
     dependencies {
         implementation "com.github.syren_dev_tech:hydra_neoforge:${hydra_version}"
         implementation 'org.slf4j:slf4j-api:2.0.9'
@@ -248,7 +266,6 @@ else {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
     maven { url 'libraries.minecraft.net' }
     maven { url 'https://maven.minecraftforge.net' }
@@ -256,5 +273,5 @@ repositories {
     maven { url 'https://maven.neoforged.net/' }
     maven { url 'https://maven.fabricmc.net/' }
     maven { url 'https://maven.parchmentmc.org/' }
-    maven { url 'https://syren-dev-tech.github.io/hydra/'}
+    mavenLocal()
 }
